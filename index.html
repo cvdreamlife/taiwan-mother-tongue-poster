@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>臺灣母語隨看學｜給國小家長的免費電腦 Chrome 溫柔控場小幫手 🐾🌸</title>
+  <meta name="description" content="孩子用電腦看影片，不必再當黑臉盯螢幕！免帳號、不收個資，幫 Chrome 加一層溫柔煞車，照教育部辭典學臺灣華語注音與臺語正字。" />
+  <style>
+    :root {
+      --bg-paper: #FAF6F0;
+      --bg-card: #FFFFFF;
+      --bg-soft-warm: #FBF1EB;
+      --bg-soft-sage: #EEF5EE;
+      --bg-soft-blossom: #FDF0F0;
+      --ink-main: #2F2925;
+      --ink-sub: #5E534B;
+      --ink-muted: #8B7F75;
+      --caramel: #C47A53;
+      --caramel-dark: #A65E38;
+      --sage: #4F6F52;
+      --sage-dark: #3B563E;
+      --line-green: #06C755;
+      --border-warm: #E7DDD1;
+      --shadow-soft: 0 12px 30px rgba(84, 60, 42, 0.08);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y proximity;
+      scroll-padding-top: 64px;
+    }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(rgba(196, 122, 83, 0.07) 1px, transparent 1px),
+        radial-gradient(rgba(79, 111, 82, 0.05) 1px, transparent 1px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+      color: var(--ink-main);
+      font-size: 16.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      padding-bottom: 76px;
+    }
+
+    /* 頂部進度條 + 輕量導覽列 */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      background: rgba(231, 221, 209, 0.55);
+      z-index: 200;
+    }
+    .scroll-progress-bar {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, var(--caramel), var(--sage));
+      border-radius: 0 999px 999px 0;
+      transition: width 0.18s ease-out;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      background: rgba(250, 246, 240, 0.93);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-warm);
+    }
+    .topbar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      font-weight: 900;
+      font-size: 15.5px;
+      color: var(--ink-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-pill {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--sage-dark);
+      background: var(--bg-soft-sage);
+      border: 1px solid #C8DEC9;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pill-link {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: #FFFFFF;
+      background: var(--caramel);
+      border: 1px solid var(--caramel);
+      transition: transform 0.15s ease;
+      white-space: nowrap;
+    }
+    .pill-link:active { transform: scale(0.96); }
+
+    /* 4 幕短影音卡片流 */
+    .poster-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .act-card {
+      scroll-snap-align: start;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+    .act-card::after {
+      content: "🌸";
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-size: 18px;
+      opacity: 0.2;
+      pointer-events: none;
+    }
+    .act-hero {
+      background: linear-gradient(155deg, #FFFDF9 0%, #FDF2E9 58%, #FCEFEF 100%);
+      border-color: #EBD4C2;
+    }
+    .act-cta {
+      background: linear-gradient(160deg, #FFFBF5 0%, #EEF5EE 100%);
+      border-color: #C4D8C6;
+    }
+
+    .act-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--caramel-dark);
+      background: var(--bg-soft-warm);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .eyebrow.sage {
+      color: var(--sage-dark);
+      background: var(--bg-soft-sage);
+    }
+    .act-step-tag {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(23px, 5vw, 32px);
+      line-height: 1.32;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 4.4vw, 25px);
+      line-height: 1.35;
+      font-weight: 900;
+    }
+    .lead {
+      margin: 0 0 14px;
+      font-size: 15.5px;
+      color: var(--ink-sub);
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .trust-chip {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border-warm);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* 第 1 幕：首屏即時切換器 */
+    .demo-shell {
+      background: #FFFFFF;
+      border: 2px solid #E8C5B0;
+      border-radius: 18px;
+      padding: 15px 14px;
+      box-shadow: 0 6px 18px rgba(196, 122, 83, 0.1);
+    }
+    .demo-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .seg-group {
+      display: inline-flex;
+      background: #EAE4DC;
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-sub);
+      font-size: 14.5px;
+      font-weight: 800;
+      font-family: inherit;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active-zh {
+      background: var(--caramel);
+      color: #FFFFFF;
+    }
+    .seg-btn.active-tl {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+    .speak-btn {
+      border: 1.5px solid var(--caramel);
+      background: #FFFFFF;
+      color: var(--caramel-dark);
+      font-size: 13.5px;
+      font-weight: 800;
+      font-family: inherit;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .demo-stage {
+      background: #FAF8F5;
+      border: 1px solid var(--border-warm);
+      border-radius: 14px;
+      padding: 14px 12px;
+    }
+    .ruby-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 6px;
+      margin-bottom: 10px;
+    }
+    .ruby-tile {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 6px;
+      border-radius: 8px;
+      background: #FFFFFF;
+    }
+    .ruby-tile.highlight {
+      background: var(--bg-soft-sage);
+      border: 1px dashed var(--sage);
+    }
+    .ruby-phon {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--caramel);
+      line-height: 1.05;
+      letter-spacing: 0.03em;
+    }
+    .ruby-tile.tl-mode {
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+    .ruby-tile.tl-mode .ruby-phon {
+      writing-mode: horizontal-tb;
+      text-orientation: mixed;
+      font-size: 12px;
+      line-height: 1.2;
+      margin-bottom: 2px;
+      letter-spacing: 0;
+      color: var(--sage);
+      font-family: "Nunito", "Inter", sans-serif;
+    }
+    .ruby-hz {
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--ink-main);
+    }
+    .demo-note {
+      font-size: 14px;
+      color: var(--ink-sub);
+      background: var(--bg-soft-warm);
+      border-radius: 10px;
+      padding: 9px 11px;
+      line-height: 1.55;
+    }
+    .demo-note.tl {
+      background: var(--bg-soft-sage);
+      color: #29442B;
+    }
+
+    .swipe-cue {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .swipe-cue a {
+      color: var(--caramel-dark);
+      text-decoration: none;
+    }
+
+    /* 第 2 幕：互動霧面小窗簾模擬器 */
+    .curtain-demo {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid #DFD4C7;
+      background: linear-gradient(135deg, #2D2622 0%, #4A3A30 100%);
+      min-height: 210px;
+      margin: 12px 0 14px;
+    }
+    .curtain-video-bg {
+      padding: 18px 16px;
+      color: #FFFFFF;
+      transition: filter 0.3s ease;
+    }
+    .curtain-demo.is-locked .curtain-video-bg {
+      filter: blur(7px) brightness(0.7);
+    }
+    .mock-video-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      opacity: 0.85;
+      margin-bottom: 14px;
+    }
+    .mock-metrics {
+      display: flex;
+      gap: 8px;
+    }
+    .mock-metric-pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .mock-video-center {
+      text-align: center;
+      padding: 18px 8px;
+    }
+    .mock-video-sub {
+      display: inline-block;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+    .curtain-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(250, 246, 240, 0.82);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .curtain-demo.is-locked .curtain-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .curtain-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E5C3A5;
+      border-radius: 16px;
+      padding: 16px 18px;
+      max-width: 340px;
+      box-shadow: 0 8px 20px rgba(84, 60, 42, 0.12);
+    }
+    .curtain-msg {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-main);
+      margin: 6px 0 12px;
+    }
+    .curtain-btn-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .curtain-action-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 13.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .curtain-action-btn.primary {
+      background: var(--caramel);
+      color: #FFFFFF;
+    }
+    .curtain-action-btn.secondary {
+      background: #F4EFE8;
+      color: var(--ink-sub);
+    }
+    .curtain-toggle-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #FAF8F5;
+      border: 1px solid var(--border-warm);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      color: var(--ink-sub);
+    }
+
+    .mini-diff-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .mini-diff-item {
+      background: #FAF8F5;
+      border: 1px solid var(--border-warm);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13.5px;
+    }
+    .mini-diff-item b {
+      display: block;
+      font-size: 14.5px;
+      color: var(--ink-main);
+      margin-bottom: 3px;
+    }
+
+    /* 第 3 幕：10 秒小測驗 + 獎勵紀念小卡 + 自造句入口 */
+    .quiz-box {
+      background: #FAF8F5;
+      border: 1.5px solid var(--border-warm);
+      border-radius: 16px;
+      padding: 16px 14px;
+    }
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .quiz-tabs {
+      display: flex;
+      gap: 6px;
+    }
+    .quiz-tab-btn {
+      border: 1px solid var(--border-warm);
+      background: #FFFFFF;
+      color: var(--ink-sub);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .quiz-tab-btn.active {
+      background: var(--sage);
+      color: #FFFFFF;
+      border-color: var(--sage);
+    }
+    .quiz-q {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 6px 0 12px;
+      line-height: 1.48;
+    }
+    .quiz-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 11px 13px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--ink-main);
+      background: #FFFFFF;
+      border: 1.5px solid #DDD3C7;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .quiz-opt:hover { border-color: var(--caramel); background: var(--bg-soft-warm); }
+    .quiz-opt.is-right { background: var(--bg-soft-sage); border-color: var(--sage); color: var(--sage-dark); }
+    .quiz-opt.is-wrong { background: #FAF4F2; border-color: #DEC3BC; color: #8E6E66; opacity: 0.78; }
+    .quiz-fb {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      display: none;
+    }
+    .quiz-fb.show { display: block; }
+    .quiz-fb.ok { background: var(--bg-soft-sage); border: 1px solid #C2DBC4; color: #29442B; }
+    .quiz-fb.retry { background: #FFF9EE; border: 1px solid #EBD7B2; color: #6B4A16; }
+
+    /* 答對後或手動展開的音檔紀念小卡預覽 */
+    .reward-card-wrap {
+      margin-top: 12px;
+      background: #FFFFFF;
+      border: 1.5px dashed #BDD3BF;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .reward-mini-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .reward-badge-word {
+      background: #F2F7F2;
+      border: 2px solid var(--sage);
+      border-radius: 12px;
+      padding: 8px 12px;
+      text-align: center;
+      min-width: 92px;
+    }
+    .reward-badge-word .ph { font-size: 11.5px; font-weight: 800; color: var(--sage-dark); display: block; }
+    .reward-badge-word .hz { font-size: 24px; font-weight: 900; color: var(--ink-main); line-height: 1.15; }
+    .compose-cta-strip {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #FFFDF9 0%, #FDF2E9 100%);
+      border: 1.5px solid #E8C5B0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .compose-trigger-btn {
+      border: none;
+      background: var(--caramel);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 800;
+      font-family: inherit;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(196, 122, 83, 0.25);
+    }
+
+    /* 第 4 幕：散步金句 + 摺疊安心細節 + 行動區 */
+    .quote-pill {
+      background: rgba(255, 255, 255, 0.86);
+      border-left: 4px solid var(--sage);
+      border-radius: 0 12px 12px 0;
+      padding: 10px 14px;
+      font-size: 14.5px;
+      color: var(--ink-sub);
+      margin: 0 0 14px;
+      text-align: left;
+    }
+    details.more-details {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--border-warm);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+    details.more-details summary {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink-main);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.more-details summary::after {
+      content: "展開 ▾";
+      font-size: 12.5px;
+      color: var(--caramel-dark);
+    }
+    details.more-details[open] summary::after {
+      content: "收合 ▴";
+    }
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 13.5px;
+      color: var(--ink-sub);
+    }
+    .details-box {
+      background: #FAF8F5;
+      border-radius: 10px;
+      padding: 10px;
+      border: 1px solid var(--border-warm);
+    }
+    .details-box b { display: block; color: var(--ink-main); margin-bottom: 3px; }
+
+    .cta-box-center { text-align: center; }
+    .device-hint {
+      display: inline-block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--sage-dark);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #C4D8C6;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 800;
+      font-family: inherit;
+      border-radius: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease;
+    }
+    .cta-btn:active { transform: scale(0.98); }
+    .cta-chrome { background: var(--caramel); color: #FFFFFF; box-shadow: 0 6px 16px rgba(196, 122, 83, 0.28); }
+    .cta-line { background: var(--line-green); color: #FFFFFF; box-shadow: 0 6px 16px rgba(6, 199, 85, 0.24); }
+    .cta-copy { background: #FFFFFF; color: var(--ink-main); border: 1.5px solid var(--border-warm); }
+    .cta-subnote { margin-top: 12px; font-size: 13.5px; color: var(--ink-muted); }
+
+    /* 底部懸浮細條（滑動時隨時可行動） */
+    .floating-cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 140;
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-warm);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 -6px 20px rgba(84, 60, 42, 0.08);
+    }
+    .floating-cta-text {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink-main);
+    }
+    .floating-cta-btn {
+      text-decoration: none;
+      background: var(--caramel);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-muted);
+      padding: 6px 10px 10px;
+    }
+    .footer a { color: var(--caramel-dark); font-weight: 700; text-decoration: underline; }
+
+    /* 自造句彈跳視窗（保留完整互動與注音排版） */
+    .zy-syllable-wrap { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.05; }
+    .zy-light-dot { font-size: 11px; font-weight: 900; color: var(--caramel-dark); line-height: 0.9; margin-bottom: 1px; }
+    .zy-body-row { display: inline-flex; flex-direction: column; align-items: center; position: relative; padding-right: 7px; }
+    .zy-glyph { font-size: 11px; font-weight: 800; color: var(--caramel-dark); line-height: 1.08; }
+    .zy-side-tone { position: absolute; right: -1px; top: 50%; transform: translateY(-50%); font-size: 10.5px; font-weight: 900; color: var(--caramel-dark); line-height: 1; }
+    .compose-zy-phon { writing-mode: horizontal-tb; text-orientation: mixed; display: inline-flex; align-items: center; }
+
+    .elf-anchor-pop { animation: elfAnchorPop 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes elfAnchorPop { 0% { transform: scale(1); } 45% { transform: scale(1.12); } 100% { transform: scale(1); } }
+    .elf-modal-backdrop {
+      position: fixed; inset: 0; z-index: 1200;
+      background: rgba(47, 41, 37, 0.45); backdrop-filter: blur(3px);
+      display: none; align-items: center; justify-content: center; padding: 16px 12px;
+    }
+    .elf-modal-backdrop.is-open { display: flex; }
+    .elf-modal-shell {
+      width: 100%; max-width: 600px; max-height: 88vh; overflow-y: auto;
+      background: #FFFFFF; border: 2px solid #E8C5B0; border-radius: 20px;
+      padding: 18px 16px; box-shadow: 0 18px 40px rgba(47, 41, 37, 0.22);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+    .elf-modal-shell.is-closing { opacity: 0; pointer-events: none; }
+    .elf-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .elf-modal-title { margin: 0; font-size: 18px; font-weight: 900; }
+    .elf-modal-close { border: 1.5px solid var(--border-warm); background: #FAF8F5; color: var(--ink-sub); font-size: 13.5px; font-weight: 800; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+    .compose-input-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .compose-input { flex: 1; min-width: 0; padding: 10px 12px; font-size: 15.5px; font-family: inherit; background: #FAF8F5; border: 1.5px solid #DDD3C7; border-radius: 12px; user-select: text; -webkit-user-select: text; }
+    .compose-input:focus { outline: none; border-color: var(--caramel); background: #FFFFFF; }
+    .compose-run-btn { border: none; background: var(--caramel); color: #FFFFFF; font-size: 14.5px; font-weight: 800; padding: 10px 14px; border-radius: 12px; cursor: pointer; white-space: nowrap; }
+    .compose-actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .compose-sub-btn { border: 1.5px solid var(--border-warm); background: #FAF8F5; color: var(--ink-main); font-size: 13px; font-weight: 800; padding: 6px 11px; border-radius: 999px; cursor: pointer; }
+    .compose-sub-btn.quiz-btn { border-color: var(--sage); background: var(--bg-soft-sage); color: var(--sage-dark); }
+    .compose-mirror-card { background: #FFFDF9; border: 1.5px solid #E7DDD1; border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+    .compose-mirror-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .compose-mirror-label { font-size: 12.5px; font-weight: 800; color: var(--caramel-dark); }
+    .compose-word-detail { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-top: 8px; border-top: 1px dashed #E7DDD1; font-size: 13.5px; color: var(--ink-sub); }
+    .compose-practice-panel { display: none; margin-top: 10px; padding: 10px; border-radius: 12px; background: var(--bg-soft-warm); border: 1px solid #E8C5B0; }
+    .compose-practice-panel.show { display: block; }
+    .compose-practice-input { width: 100%; margin-top: 6px; padding: 8px 10px; font-size: 15px; border: 1.5px solid #DEC6B5; border-radius: 10px; background: #FFFFFF; user-select: text; -webkit-user-select: text; }
+    .compose-quiz-panel { display: none; margin-top: 10px; padding: 10px; border-radius: 12px; background: var(--bg-soft-sage); border: 1px solid #BDD3BF; }
+    .compose-quiz-panel.show { display: block; }
+    .compose-status-bar { display: none; margin-top: 8px; padding: 8px 12px; border-radius: 10px; background: #F6D3DC; color: #1F1B18; font-size: 13.5px; font-weight: 800; }
+    .compose-status-bar.has-msg { display: block; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%) translateY(16px);
+      background: #2F2925; color: #FFFFFF; padding: 9px 16px; border-radius: 999px;
+      font-size: 14px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 1300; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .brand-watermark {
+      position: fixed; inset: 0; z-index: 998; pointer-events: none; opacity: 0.04;
+      background-repeat: repeat; background-size: 260px 180px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='180'%3E%3Ctext x='20' y='95' fill='%235E534B' font-size='15' font-weight='700' font-family='sans-serif' transform='rotate(-22 130 90)'%3ECV教養生活・臺灣母語隨看學%3C/text%3E%3C/svg%3E");
+    }
+    .copyright-lock-screen { display: none; position: fixed; inset: 0; z-index: 99999; background: #FAF6F0; padding: 32px 20px; align-items: center; justify-content: center; text-align: center; }
+    .copyright-lock-box { max-width: 440px; background: #FFFFFF; border: 2px solid #C47A53; border-radius: 20px; padding: 26px 20px; }
+    .print-only-notice { display: none; }
+    @media print {
+      body * { display: none !important; }
+      .print-only-notice { display: block !important; padding: 48px 24px; text-align: center; font-size: 18px; }
+    }
+    @media (max-width: 640px) {
+      .act-card { padding: 20px 15px; }
+      .mini-diff-list, .details-grid { grid-template-columns: 1fr; }
+      .floating-cta-text { font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#act-1">🌸 臺灣母語隨看學 🐾</a>
+      <div class="topbar-right">
+        <span id="step-pill" class="step-pill">第 1 / 4 幕</span>
+        <a id="topbar-cta" class="pill-link" href="#act-4">搶先體驗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="poster-wrap">
+
+    <!-- ==================== 第 1 幕｜鉤子：首屏對準國小電腦家長 ＋ 0.5 秒切換體驗 ==================== -->
+    <section id="act-1" class="act-card act-hero" data-act="1">
+      <div class="act-head-row">
+        <span class="eyebrow">💻 給家裡有國小生用電腦看片的爸媽</span>
+        <span class="act-step-tag">01 / 04</span>
+      </div>
+      <h1>孩子用電腦看影片，<br>不必再當黑臉盯螢幕</h1>
+      <p class="lead">
+        孩子上小學開始用電腦查資料、看 YouTube，順手幫 Chrome 裝上這個免費小幫手——自動擋掉演算法分心，還把字幕換成<strong>臺灣注音與教育部標準臺語</strong>。
+      </p>
+      <div class="trust-row">
+        <span class="trust-chip">✓ 完全免費</span>
+        <span class="trust-chip">✓ 免帳號・不收個資</span>
+        <span class="trust-chip">✓ 電腦版 Chrome／Edge 專用</span>
+      </div>
+
+      <!-- 首屏核心微操作：華語 ↔ 臺語即時切換 -->
+      <div class="demo-shell" aria-label="首屏即時語系切換體驗">
+        <div class="demo-controls">
+          <div class="seg-group" role="group" aria-label="語系切換">
+            <button type="button" id="demo-btn-zh" class="seg-btn active-zh">🇹🇼 臺灣華語</button>
+            <button type="button" id="demo-btn-tl" class="seg-btn">🌾 點我看臺語</button>
+          </div>
+          <button type="button" id="demo-speak-btn" class="speak-btn">🔊 試聽華語朗讀</button>
+        </div>
+        <div class="demo-stage">
+          <div id="demo-ruby-line" class="ruby-line"></div>
+          <div id="demo-note" class="demo-note"></div>
+        </div>
+      </div>
+
+      <div class="swipe-cue">
+        <a href="#act-2">👇 往下滑，體驗「溫柔小窗簾」怎麼幫孩子停一秒</a>
+      </div>
+    </section>
+
+    <!-- ==================== 第 2 幕｜痛點反差：親手拉上霧面小窗簾 ==================== -->
+    <section id="act-2" class="act-card" data-act="2">
+      <div class="act-head-row">
+        <span class="eyebrow sage">🌿 不禁止看螢幕，把主控權還給家裡</span>
+        <span class="act-step-tag">02 / 04</span>
+      </div>
+      <h2>點一下試試：演算法轟炸 vs. 溫柔小窗簾</h2>
+      <p class="lead">不用跟孩子搶滑鼠，開片前先蓋上一層淡淡的霧面小窗簾，練習「想清楚再點播放」。</p>
+
+      <div class="curtain-toggle-bar">
+        <span id="curtain-state-label">目前狀態：<b>🌫️ 已拉上小窗簾（按讚數已隱藏、影片暫停）</b></span>
+        <button type="button" id="btn-toggle-curtain" class="curtain-action-btn secondary">切換狀態</button>
+      </div>
+
+      <div id="curtain-demo" class="curtain-demo is-locked">
+        <div class="curtain-video-bg">
+          <div class="mock-video-top">
+            <span>▶ YouTube 推薦短片</span>
+            <div class="mock-metrics">
+              <span class="mock-metric-pill" id="mock-likes">··· 個讚</span>
+              <span class="mock-metric-pill" id="mock-views">··· 次觀看</span>
+            </div>
+          </div>
+          <div class="mock-video-center">
+            <div style="font-size:30px;">🎬 🍜 🐾</div>
+            <div class="mock-video-sub">「今天吃刈包配四神湯！」</div>
+          </div>
+        </div>
+        <div class="curtain-overlay">
+          <div class="curtain-card">
+            <div style="font-size:12px;font-weight:800;color:var(--caramel-dark);">🌸 CV教養生活・溫柔煞車 🐾</div>
+            <div class="curtain-msg">🌿 先停一下！這是你真的想看的嗎？</div>
+            <div class="curtain-btn-row">
+              <button type="button" id="btn-curtain-unlock" class="curtain-action-btn primary">我想繼續看</button>
+              <button type="button" id="btn-curtain-rest" class="curtain-action-btn secondary">關掉去玩別的</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-diff-list">
+        <div class="mini-diff-item"><b>🌫️ 溫柔停一秒</b>點「我想繼續看」才播放，不再無意識連滑。</div>
+        <div class="mini-diff-item"><b>🧹 換回臺灣繁體</b>自動過濾簡體字與不熟的用語，顧好國小注音。</div>
+        <div class="mini-diff-item"><b>🔊 點字聽辭典音</b>發音全照教育部辭典，爸媽陪看也不怕教錯。</div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 3 幕｜高潮：10 秒小測驗 ＋ 獎勵小卡 ＋ 自造句 ==================== -->
+    <section id="act-3" class="act-card" data-act="3">
+      <div class="act-head-row">
+        <span class="eyebrow">🎮 10 秒陪孩子玩 1 題</span>
+        <span class="act-step-tag">03 / 04</span>
+      </div>
+      <h2>考考你跟孩子，答對馬上收一張音檔小卡</h2>
+
+      <div class="quiz-box" aria-label="10 秒母語小測驗">
+        <div class="quiz-top">
+          <span style="font-size:13px;font-weight:800;color:var(--caramel-dark);">不扣分生活小盲盒</span>
+          <div class="quiz-tabs" role="tablist">
+            <button type="button" class="quiz-tab-btn active" data-q="0">第 1 題</button>
+            <button type="button" class="quiz-tab-btn" data-q="1">第 2 題</button>
+            <button type="button" class="quiz-tab-btn" data-q="2">第 3 題</button>
+          </div>
+        </div>
+        <div id="quiz-question" class="quiz-q"></div>
+        <div id="quiz-options" class="quiz-opts"></div>
+        <div id="quiz-feedback" class="quiz-fb"></div>
+
+        <!-- 音檔紀念小卡輕量預覽（答對時高亮提示） -->
+        <div id="reward-card-wrap" class="reward-card-wrap">
+          <div class="reward-mini-card">
+            <div class="reward-badge-word">
+              <span id="reward-ph" class="ph">kuah-pau</span>
+              <span id="reward-hz" class="hz">割包</span>
+            </div>
+            <div style="font-size:13.5px;color:var(--ink-sub);line-height:1.5;">
+              <b style="color:var(--ink-main);">🔖 音檔紀念小卡</b><br>
+              學完一鍵存成圖片，傳到家庭 LINE 群組，長輩手機一掃就能聽原音。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 獨立顯眼的「自造句」互動入口 -->
+      <div class="compose-cta-strip">
+        <div style="font-size:14px;color:var(--ink-sub);">
+          <b style="color:var(--ink-main);">✍️ 想查孩子功課或生活裡的一句話？</b><br>
+          直接打字獨立標音（不互譯），還能練寫與小測驗。
+        </div>
+        <button type="button" id="btn-open-compose" class="compose-trigger-btn">📝 打開自造句試玩</button>
+      </div>
+    </section>
+
+    <!-- ==================== 第 4 幕｜收束：散步金句 ＋ 摺疊細節 ＋ 雙軌行動區 ==================== -->
+    <section id="act-4" class="act-card act-cta" data-act="4">
+      <div class="act-head-row">
+        <span id="cta-eyebrow" class="eyebrow">🌱 電腦版上架準備中・開放搶先預約</span>
+        <span class="act-step-tag">04 / 04</span>
+      </div>
+      <h2 id="cta-title">每天在電腦前散步 5 分鐘，把母語帶進家裡</h2>
+
+      <div class="quote-pill">
+        🚶 <strong>《閱讀的力量》Stephen Krashen：</strong>語言太廣大，不是背單字表背出來的，而是像在城市裡散步一樣，每天自然遇見、先聽懂再開口。
+      </div>
+
+      <details class="more-details">
+        <summary>📚 為什麼國小老師與家長都放心？（點開看 4 個細節）</summary>
+        <div class="details-grid">
+          <div class="details-box"><b>📖 教育部辭典為準</b>破音字（說服、三分熟）與臺語正字（塗豆、炕肉、割包）皆依辭典。</div>
+          <div class="details-box"><b>⚖️ 華臺分寸不踩雷</b>自動提醒「走水、燒水、古意」在華語與臺語的不同意思。</div>
+          <div class="details-box"><b>🔒 免註冊零個資</b>不登入、不錄音、不追蹤瀏覽紀錄，給孩子用最安心。</div>
+          <div class="details-box"><b>👨‍👩‍👧 一人安裝全家受益</b>爸媽在電腦裝好，孩子共讀、長輩收手機音檔小卡。</div>
+        </div>
+      </details>
+
+      <div class="cta-box-center">
+        <div id="device-hint" class="device-hint">🔔 填寫 30 秒搶先體驗單，上架第一時間寄給你免費安裝連結</div>
+        <div class="cta-stack" id="cta-stack">
+          <a id="btn-chrome-install" class="cta-btn cta-chrome" href="#" target="_blank" rel="noopener noreferrer">
+            📝 填寫搶先體驗表單（上架通知我）
+          </a>
+          <a id="btn-line-share" class="cta-btn cta-line" href="#" target="_blank" rel="noopener noreferrer">
+            💚 傳到 LINE 存起來／考考親友
+          </a>
+          <button type="button" id="btn-copy-link" class="cta-btn cta-copy">
+            📋 複製連結分享給爸媽朋友
+          </button>
+        </div>
+        <p class="cta-subnote">
+          支援電腦版 Chrome／Edge（YouTube、Facebook、Instagram、Threads 皆適用）。
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      🐾 提攜子孫，陪伴生活｜<a href="https://vocus.cc/post/68483ea2fd897800018f8903" target="_blank" rel="noopener noreferrer">CV教養生活</a> 🌸<br />
+      音檔與正字基準：中華民國教育部國語辭典・臺灣台語常用詞辭典・萌典<br />
+      <span style="display:inline-block;margin-top:4px;">本站與 YouTube、Instagram、Facebook、Threads、TikTok、小紅書、X、Bilibili、Google、SurveyCake 無任何關聯。Copyright © 2026 Vita Huang. All rights reserved.</span>
+    </footer>
+  </main>
+
+  <!-- 底部懸浮細條 -->
+  <div class="floating-cta" aria-label="快速行動列">
+    <span class="floating-cta-text">💻 免費電腦版 Chrome 溫柔控場小幫手</span>
+    <a id="floating-cta-btn" class="floating-cta-btn" href="#act-4">搶先預約 ➔</a>
+  </div>
+
+  <div class="brand-watermark" aria-hidden="true"></div>
+  <div id="copyright-lock" class="copyright-lock-screen" role="alert">
+    <div class="copyright-lock-box">
+      <div style="font-size:32px;margin-bottom:8px;">🌸🐾</div>
+      <h2 style="margin:0 0 10px;font-size:20px;">此頁面受版權保護</h2>
+      <p style="margin:0 0 16px;font-size:15px;color:#5E534B;">本頁內容為「CV教養生活｜臺灣母語隨看學」原創設計，禁止未經授權嵌入或轉載搬運。</p>
+      <a href="https://vocus.cc/post/68483ea2fd897800018f8903" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;border-radius:12px;background:#C47A53;color:#FFFFFF;font-weight:800;text-decoration:none;">前往官方原出處 ↗</a>
+    </div>
+  </div>
+  <div class="print-only-notice">
+    🌸 臺灣母語隨看學｜CV教養生活 原創內容 🐾<br />本頁內容禁止列印或另存轉載，請直接於原網頁線上免費瀏覽與使用。
+  </div>
+
+  <!-- 📝 自造句／獨立查音彈跳視窗（淨化保留合法漢字策略） -->
+  <div id="elf-compose-backdrop" class="elf-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="compose-modal-title">
+    <div id="elf-compose-shell" class="elf-modal-shell">
+      <div class="elf-modal-head">
+        <h3 id="compose-modal-title" class="elf-modal-title">📝 自造句／獨立查音</h3>
+        <button type="button" id="btn-close-compose" class="elf-modal-close">← 收回</button>
+      </div>
+      <div class="compose-input-row">
+        <input id="compose-sentence-input" class="compose-input" type="text" placeholder="例如：我想要買一杯大杯的珍珠奶茶，半糖去冰。" autocomplete="off" />
+        <button type="button" id="btn-run-compose" class="compose-run-btn">查音標示</button>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:13px;color:var(--ink-sub);">
+        <span id="compose-sample-hint-text">💡 範例句：<strong>我想要買一杯大杯的珍珠奶茶，半糖去冰。</strong></span>
+        <button type="button" id="btn-fill-sample-compose" class="compose-sub-btn" style="padding:4px 10px;font-size:12.5px;">✨ 帶入範例</button>
+      </div>
+      <div class="compose-actions-row">
+        <button type="button" id="btn-compose-practice" class="compose-sub-btn">✍️ 練字</button>
+        <button type="button" id="btn-compose-quiz" class="compose-sub-btn quiz-btn">🎮 小測驗</button>
+        <button type="button" id="btn-compose-copy" class="compose-sub-btn">📋 複製筆記</button>
+      </div>
+      <div class="compose-mirror-card">
+        <div class="compose-mirror-top">
+          <span id="compose-mirror-lang" class="compose-mirror-label">目前語系：🇹🇼 臺灣華語（獨立標音・不互譯）</span>
+          <span id="compose-active-char-badge" style="font-size:13px;font-weight:800;color:var(--sage-dark);">選中字：—</span>
+        </div>
+        <div id="compose-ruby-stage" class="ruby-line" style="margin-bottom:8px;"></div>
+        <div class="compose-word-detail">
+          <div id="compose-word-reading">點選上方任一個字，查看同語言讀音與聽發音。</div>
+          <button type="button" id="btn-compose-speak-char" class="speak-btn" style="padding:4px 10px;font-size:13px;">🔊 唸選中字</button>
+        </div>
+        <div id="compose-practice-panel" class="compose-practice-panel">
+          <div style="font-size:13.5px;font-weight:800;color:var(--caramel-dark);">✍️ 練字區：<span id="compose-practice-target">請先選一個字</span></div>
+          <input id="compose-practice-input" class="compose-practice-input" type="text" placeholder="在這裡照著寫一次或做筆記..." autocomplete="off" />
+        </div>
+        <div id="compose-quiz-panel" class="compose-quiz-panel">
+          <div id="compose-quiz-q" style="font-size:15px;font-weight:800;margin-bottom:8px;"></div>
+          <div id="compose-quiz-opts" class="quiz-opts"></div>
+          <div id="compose-quiz-fb" class="quiz-fb"></div>
+        </div>
+      </div>
+      <div id="compose-status-bar" class="compose-status-bar" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const CONFIG = {
+      IS_LAUNCHED: false,
+      SURVEYCAKE_URL: "https://www.surveycake.com/s/lA6eL",
+      CHROME_STORE_URL: "https://chromewebstore.google.com/",
+      CHROME_STORE_PENDING_MSG: "申請中，敬請期待!",
+      PUBLIC_URL: "https://vocus.cc/post/68483ea2fd897800018f8903",
+      SHARE_TEXT_PRELAUNCH: "分享一個給國小家長的免費「臺灣母語隨看學」電腦小幫手🐾 幫孩子用電腦看片加一層溫柔煞車，順便聽教育部注音和臺語標準發音，先玩裡面的 10 秒小測驗超有趣！",
+      SHARE_TEXT_LAUNCHED: "分享一個給國小家長的免費「臺灣母語隨看學」電腦小幫手🐾 幫孩子用電腦看片加一層溫柔煞車，順便聽教育部注音和臺語標準發音，免帳號不收個資！",
+      ALLOWED_HOSTS: []
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    // 進度條與第 X / 4 幕即時同步
+    (function initScrollProgress() {
+      const bar = document.getElementById("scroll-progress-bar");
+      const stepPill = document.getElementById("step-pill");
+      const acts = Array.from(document.querySelectorAll(".act-card[data-act]"));
+      const updateBar = () => {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(12, Math.round((window.scrollY / docH) * 100))) : 25;
+        if (bar) bar.style.width = pct + "%";
+      };
+      window.addEventListener("scroll", updateBar, { passive: true });
+      updateBar();
+
+      if ("IntersectionObserver" in window && stepPill && acts.length) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((ent) => {
+            if (ent.isIntersecting && ent.intersectionRatio >= 0.35) {
+              const num = ent.target.getAttribute("data-act") || "1";
+              stepPill.textContent = "第 " + num + " / 4 幕";
+            }
+          });
+        }, { threshold: [0.35, 0.6] });
+        acts.forEach((a) => io.observe(a));
+      }
+    })();
+
+    // 第 1 幕：華語 ↔ 臺語即時切換
+    const DEMO_DATA = {
+      zh: {
+        speech: "今天吃刈包配四神湯，大家一起慢慢吃！",
+        tiles: [
+          { hz: "今", ph: "ㄐㄧㄣ" }, { hz: "天", ph: "ㄊㄧㄢ" },
+          { hz: "吃", ph: "ㄔ" }, { hz: "刈", ph: "ㄧˋ" },
+          { hz: "包", ph: "ㄅㄠ" }, { hz: "配", ph: "ㄆㄟˋ" },
+          { hz: "四", ph: "ㄙˋ" }, { hz: "神", ph: "ㄕㄣˊ" },
+          { hz: "湯", ph: "ㄊㄤ" }, { hz: "，", ph: "" },
+          { hz: "大", ph: "ㄉㄚˋ" }, { hz: "家", ph: "ㄐㄧㄚ" },
+          { hz: "一", ph: "ㄧ" }, { hz: "起", ph: "ㄑㄧˇ" },
+          { hz: "慢", ph: "ㄇㄢˋ" }, { hz: "慢", ph: "ㄇㄢˋ" },
+          { hz: "吃", ph: "ㄔ" }, { hz: "！", ph: "" }
+        ],
+        note: "💡 華語模式：招牌常見「刈包」配「四神湯」，點一下「🌾 點我看臺語」馬上換成教育部辭典正字！"
+      },
+      tl: {
+        speech: "",
+        tiles: [
+          { hz: "今", ph: "kin", hi: true }, { hz: "仔", ph: "á", hi: true }, { hz: "日", ph: "ji̍t", hi: true },
+          { hz: "食", ph: "tsia̍h" }, { hz: "割", ph: "kuah", hi: true }, { hz: "包", ph: "pau", hi: true },
+          { hz: "配", ph: "phuè" },
+          { hz: "四", ph: "sù", hi: true }, { hz: "神", ph: "sîn", hi: true }, { hz: "湯", ph: "thng" },
+          { hz: "，", ph: "" }, { hz: "逐", ph: "ta̍k", hi: true }, { hz: "家", ph: "ke", hi: true },
+          { hz: "做", ph: "tsò", hi: true }, { hz: "伙", ph: "hué", hi: true },
+          { hz: "慢", ph: "bān", hi: true }, { hz: "慢", ph: "bān", hi: true }, { hz: "仔", ph: "á", hi: true },
+          { hz: "食", ph: "tsia̍h" }, { hz: "！", ph: "" }
+        ],
+        note: "🌾 臺語模式：自動把俗寫「刈包」換成教育部辭典正字「割包（kuah-pau）」，「大家一起慢慢吃」也換成道地「逐家做伙慢慢仔食」！"
+      }
+    };
+
+    let demoMode = "zh";
+    function renderDemo(mode) {
+      demoMode = mode;
+      const btnZh = document.getElementById("demo-btn-zh");
+      const btnTl = document.getElementById("demo-btn-tl");
+      const speakBtn = document.getElementById("demo-speak-btn");
+      btnZh.className = "seg-btn" + (mode === "zh" ? " active-zh" : "");
+      btnTl.className = "seg-btn" + (mode === "tl" ? " active-tl" : "");
+
+      const data = DEMO_DATA[mode];
+      const lineEl = document.getElementById("demo-ruby-line");
+      lineEl.innerHTML = data.tiles.map((t) => {
+        if (!t.ph) return '<span class="ruby-hz" style="align-self:flex-end;padding:0 2px;">' + t.hz + '</span>';
+        if (mode === "tl") {
+          return '<span class="ruby-tile tl-mode' + (t.hi ? " highlight" : "") + '"><span class="ruby-phon">' + t.ph + '</span><span class="ruby-hz">' + t.hz + '</span></span>';
+        }
+        return '<span class="ruby-tile' + (t.hi ? " highlight" : "") + '"><span class="ruby-hz">' + t.hz + '</span><span class="ruby-phon">' + t.ph + '</span></span>';
+      }).join("");
+
+      const noteEl = document.getElementById("demo-note");
+      noteEl.className = "demo-note" + (mode === "tl" ? " tl" : "");
+      noteEl.textContent = data.note;
+
+      if (mode === "zh") {
+        speakBtn.disabled = false;
+        speakBtn.style.opacity = "1";
+        speakBtn.textContent = "🔊 試聽華語朗讀";
+      } else {
+        speakBtn.disabled = true;
+        speakBtn.style.opacity = "0.58";
+        speakBtn.textContent = "🌾 安裝後聽教育部原音";
+      }
+    }
+
+    document.getElementById("demo-btn-zh").addEventListener("click", () => { renderDemo("zh"); syncComposeAndMainState("zh"); });
+    document.getElementById("demo-btn-tl").addEventListener("click", () => { renderDemo("tl"); syncComposeAndMainState("tl"); });
+    document.getElementById("demo-speak-btn").addEventListener("click", () => {
+      if (demoMode !== "zh") return;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(DEMO_DATA.zh.speech);
+        u.lang = "zh-TW";
+        u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+      } else {
+        showToast("您的瀏覽器暫不支援語音試聽");
+      }
+    });
+    renderDemo("zh");
+
+    // 第 2 幕：互動霧面小窗簾
+    (function initCurtainDemo() {
+      const box = document.getElementById("curtain-demo");
+      const label = document.getElementById("curtain-state-label");
+      const likes = document.getElementById("mock-likes");
+      const views = document.getElementById("mock-views");
+      const toggleBtn = document.getElementById("btn-toggle-curtain");
+      const unlockBtn = document.getElementById("btn-curtain-unlock");
+      const restBtn = document.getElementById("btn-curtain-rest");
+
+      const setLocked = (locked) => {
+        if (!box) return;
+        box.classList.toggle("is-locked", locked);
+        if (label) {
+          label.innerHTML = locked
+            ? "目前狀態：<b>🌫️ 已拉上小窗簾（按讚數已隱藏、影片暫停）</b>"
+            : "目前狀態：<b>▶ 已解鎖觀看（可隨時再拉上窗簾）</b>";
+        }
+        if (likes) likes.textContent = locked ? "··· 個讚" : "1.8萬 個讚";
+        if (views) views.textContent = locked ? "··· 次觀看" : "52萬 次觀看";
+      };
+
+      if (toggleBtn) toggleBtn.addEventListener("click", () => setLocked(!box.classList.contains("is-locked")));
+      if (unlockBtn) unlockBtn.addEventListener("click", () => { setLocked(false); showToast("✨ 已解鎖！孩子決定要看才開始播放"); });
+      if (restBtn) restBtn.addEventListener("click", () => { showToast("🐾 太棒了！先去喝口水或畫張畫吧"); });
+    })();
+
+    // 第 3 幕：10 秒小測驗 + 獎勵小卡連動
+    const QUIZZES = [
+      {
+        q: "古裝劇大喊「後院走水了！」，跟臺語「做走水」意思一樣嗎？",
+        opts: [
+          { t: "不一樣！古裝劇是「失火」，臺語指跑單幫／走私", ok: true },
+          { t: "一樣，都是在說水管漏水了", ok: false },
+          { t: "一樣，都是在說去海邊玩水", ok: false }
+        ],
+        fb: "✓ 答對了！古人「以水制火」委婉說走水；臺語（tsáu-tsuí）則是指搭船跑單幫或走私喔！",
+        rewardHz: "走水",
+        rewardPh: "tsáu-tsuí"
+      },
+      {
+        q: "小吃攤常點「控肉飯、花生湯」，教育部臺語辭典的正統寫法怎麼寫？",
+        opts: [
+          { t: "炕肉（khòng-bah）、塗豆（thôo-tāu）", ok: true },
+          { t: "控肉、馬鈴薯湯", ok: false },
+          { t: "空肉、土斗", ok: false }
+        ],
+        fb: "✓ 沒錯！「塗豆」字面就是長在泥土裡的豆子（花生），「炕肉」則是教育部辭典正字。",
+        rewardHz: "塗豆",
+        rewardPh: "thôo-tāu"
+      },
+      {
+        q: "阿嬤端來一碗湯提醒「這碗湯愛燒燒食」，這裡的「燒」是指？",
+        opts: [
+          { t: "熱的、燙的（趁熱吃！）", ok: true },
+          { t: "這碗湯煮焦了", ok: false },
+          { t: "要拿去火爐上再點火", ok: false }
+        ],
+        fb: "✓ 答對了！臺語的「燒（sio）」就是熱的、燙的，「燒水」就是熱水喔！",
+        rewardHz: "燒水",
+        rewardPh: "sio-tsuí"
+      }
+    ];
+
+    function renderQuiz(idx) {
+      const item = QUIZZES[idx];
+      document.querySelectorAll(".quiz-tab-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      document.getElementById("quiz-question").textContent = item.q;
+      const optsWrap = document.getElementById("quiz-options");
+      const fbEl = document.getElementById("quiz-feedback");
+      optsWrap.innerHTML = "";
+      fbEl.className = "quiz-fb";
+      fbEl.textContent = "";
+
+      item.opts.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-opt";
+        btn.textContent = opt.t;
+        btn.addEventListener("click", () => {
+          if (opt.ok) {
+            btn.classList.add("is-right");
+            fbEl.className = "quiz-fb show ok";
+            fbEl.textContent = item.fb;
+            const rHz = document.getElementById("reward-hz");
+            const rPh = document.getElementById("reward-ph");
+            if (rHz) rHz.textContent = item.rewardHz;
+            if (rPh) rPh.textContent = item.rewardPh;
+          } else {
+            btn.classList.add("is-wrong");
+            fbEl.className = "quiz-fb show retry";
+            fbEl.textContent = "🌱 差一點點！再選另一個答案看看喔～";
+          }
+        });
+        optsWrap.appendChild(btn);
+      });
+    }
+    document.querySelectorAll(".quiz-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => renderQuiz(Number(btn.dataset.q || 0)));
+    });
+    renderQuiz(0);
+
+    // 自造句彈跳視窗（採淨化策略：移除 <script> 等標籤並保留合法漢字與白名單標點）
+    const DICT_ZH = {
+      "今": "ㄐㄧㄣ", "天": "ㄊㄧㄢ", "吃": "ㄔ", "割": "ㄍㄜ", "包": "ㄅㄠ", "配": "ㄆㄟˋ", "四": "ㄙˋ", "神": "ㄕㄣˊ", "湯": "ㄊㄤ", "大": "ㄉㄚˋ",
+      "家": "ㄐㄧㄚ", "一": "ㄧ", "起": "ㄑㄧˇ", "慢": "ㄇㄢˋ", "好": "ㄏㄠˇ", "看": "ㄎㄢˋ", "書": "ㄕㄨ", "聽": "ㄊㄧㄥ", "說": "ㄕㄨㄛ", "服": "ㄈㄨˊ",
+      "水": "ㄕㄨㄟˇ", "火": "ㄏㄨㄛˇ", "花": "ㄏㄨㄚ", "生": "ㄕㄥ", "豆": "ㄉㄡˋ", "肉": "ㄖㄡˋ", "茶": "ㄔㄚˊ", "風": "ㄈㄥ", "雨": "ㄩˇ", "日": "ㄖˋ",
+      "月": "ㄩㄝˋ", "山": "ㄕㄢ", "海": "ㄏㄞˇ", "刈": "ㄧˋ", "人": "ㄖㄣˊ", "學": "ㄒㄩㄝˊ", "習": "ㄒㄧˊ", "寫": "ㄒㄧㄝˇ", "字": "ㄗˋ", "音": "ㄧㄣ",
+      "的": "ㄉㄜ˙", "杯": "ㄅㄟ", "要": "ㄧㄠˋ", "想": "ㄒㄧㄤˇ", "買": "ㄇㄞˇ", "欲": "ㄩˋ", "珍": "ㄓㄣ", "珠": "ㄓㄨ", "奶": "ㄋㄞˇ", "冰": "ㄅㄧㄥ",
+      "糖": "ㄊㄤˊ", "半": "ㄅㄢˋ", "去": "ㄑㄩˋ", "我": "ㄨㄛˇ", "你": "ㄋㄧˇ", "他": "ㄊㄚ", "來": "ㄌㄞˊ", "有": "ㄧㄡˇ", "沒": "ㄇㄟˊ", "是": "ㄕˋ"
+    };
+    const DICT_TL = {
+      "今": "kin", "仔": "á", "日": "ji̍t", "食": "tsia̍h", "割": "kuah", "刈": "kuah", "包": "pau", "配": "phuè", "四": "sù", "神": "sîn", "湯": "thng",
+      "逐": "ta̍k", "家": "ke", "做": "tsò", "伙": "hué", "慢": "bān", "好": "hó", "看": "khuànn", "冊": "tsheh", "聽": "thiann", "水": "tsuí",
+      "火": "hué", "塗": "thôo", "豆": "tāu", "炕": "khòng", "肉": "bah", "茶": "tê", "大": "tuā", "的": "ê", "杯": "pue", "一": "tsi̍t",
+      "想": "siūnn", "買": "bé", "欲": "beh", "莫": "mài", "珍": "tin", "珠": "tsu", "奶": "ling", "冰": "ping", "糖": "thn̂g", "半": "puànn",
+      "我": "guá", "你": "lí", "他": "i", "去": "khì", "來": "lâi", "有": "ū", "沒": "bô", "是": "sī"
+    };
+    const ALLOWED_PUNCT_MAP = { ".": "。", "．": "．", "。": "。", ",": "，", "，": "，", "、": "、", "!": "！", "！": "！", "?": "？", "？": "？", ":": "：", "：": "：" };
+    const PREDICTED_BY_LANG = {
+      zh: "我想要買一杯大杯的珍珠奶茶，半糖去冰。",
+      tl: "我想欲買一杯大杯的珍珠奶茶，半糖莫冰。"
+    };
+    const sharedAppState = { mode: "zh", composedInput: "", composedTiles: [], selectedChar: "", selectedPhon: "", practiceOpen: false, quizOpen: false };
+
+    function setComposeStatusMessage(msg) {
+      const bar = document.getElementById("compose-status-bar");
+      if (!bar) return;
+      const text = String(msg || "").trim();
+      bar.textContent = text;
+      bar.classList.toggle("has-msg", !!text);
+    }
+
+    function normalizeAndValidateComposeInput(rawText) {
+      const raw = String(rawText || "");
+      if (!raw.trim()) return { ok: false, message: "請先輸入想查音或練寫的字詞、短句。" };
+      const sanitized = raw
+        .replace(/<script[\s\S]*?<\/script>/ig, "")
+        .replace(/<style[\s\S]*?<\/style>/ig, "")
+        .replace(/<\/?[a-z][^>]*>/ig, "");
+      const dict = sharedAppState.mode === "tl" ? DICT_TL : DICT_ZH;
+      const tiles = [];
+      let hasDropped = (sanitized !== raw);
+      for (const ch of Array.from(sanitized)) {
+        if (tiles.length >= 120) break;
+        if (/[\u3400-\u9fff\u{20000}-\u{2fa1f}]/u.test(ch)) {
+          if (Object.prototype.hasOwnProperty.call(dict, ch)) tiles.push({ hz: ch, ph: dict[ch], isPunct: false, lookupOk: true });
+          else { hasDropped = true; tiles.push({ hz: ch, ph: "", isPunct: false, lookupOk: false }); }
+        } else if (Object.prototype.hasOwnProperty.call(ALLOWED_PUNCT_MAP, ch)) {
+          tiles.push({ hz: ALLOWED_PUNCT_MAP[ch], ph: "", isPunct: true, lookupOk: true });
+        } else if (!/\s/.test(ch)) {
+          hasDropped = true;
+        }
+      }
+      if (!tiles.some((t) => !t.isPunct)) return { ok: false, message: "目前沒有可標音的中文字詞，請重新輸入。" };
+      return { ok: true, tiles, hasDropped };
+    }
+
+    function splitZhuyinAndTone(rawPhon) {
+      let s = String(rawPhon || "").trim();
+      if (!s) return { lightDot: "", body: "", tone: "" };
+      let lightDot = "";
+      if (s.includes("˙")) { lightDot = "˙"; s = s.replace(/˙/g, ""); }
+      let tone = "";
+      const lastCh = s.slice(-1);
+      if (lastCh === "ˊ" || lastCh === "´" || lastCh === "ˇ" || lastCh === "ˋ") {
+        tone = lastCh === "´" ? "ˊ" : lastCh;
+        s = s.slice(0, -1);
+      }
+      return { lightDot, body: s, tone };
+    }
+    function renderZhuyinToneBadgeHtml(rawPhon) {
+      const { lightDot, body, tone } = splitZhuyinAndTone(rawPhon);
+      if (!body && !lightDot && !tone) return "";
+      const topMark = lightDot ? '<span class="zy-light-dot">' + lightDot + '</span>' : "";
+      const sideTone = tone ? '<span class="zy-side-tone">' + tone + '</span>' : "";
+      const bodyChars = Array.from(body).map((c) => '<span class="zy-glyph">' + c + '</span>').join("");
+      return '<span class="zy-syllable-wrap">' + topMark + '<span class="zy-body-row">' + bodyChars + sideTone + '</span></span>';
+    }
+
+    const composeInputEl = document.getElementById("compose-sentence-input");
+    function getPredictedSentenceForCurrentLang() { return sharedAppState.mode === "tl" ? PREDICTED_BY_LANG.tl : PREDICTED_BY_LANG.zh; }
+    function updateSampleHintUi() {
+      const hintSpan = document.getElementById("compose-sample-hint-text");
+      const sampleText = getPredictedSentenceForCurrentLang();
+      if (hintSpan) hintSpan.innerHTML = '💡 範例句：<strong>' + sampleText + '</strong>';
+      if (composeInputEl) composeInputEl.placeholder = "例如：" + sampleText;
+    }
+
+    function renderComposeMirror() {
+      const stage = document.getElementById("compose-ruby-stage");
+      const charBadge = document.getElementById("compose-active-char-badge");
+      const readingEl = document.getElementById("compose-word-reading");
+      const practiceTarget = document.getElementById("compose-practice-target");
+      const practicePanel = document.getElementById("compose-practice-panel");
+      const quizPanel = document.getElementById("compose-quiz-panel");
+      if (!stage) return;
+
+      const isTl = sharedAppState.mode === "tl";
+      stage.innerHTML = sharedAppState.composedTiles.map((t, idx) => {
+        if (t.isPunct) return '<span class="ruby-hz" style="align-self:flex-end;padding:0 2px;">' + t.hz + '</span>';
+        const isSelected = t.hz === sharedAppState.selectedChar;
+        const phonText = t.lookupOk ? t.ph : "查無";
+        if (isTl) {
+          return '<button type="button" class="ruby-tile tl-mode' + (isSelected ? " highlight" : "") + '" data-tile-idx="' + idx + '" style="border:none;cursor:pointer;"><span class="ruby-phon">' + phonText + '</span><span class="ruby-hz">' + t.hz + '</span></button>';
+        }
+        const phonHtml = t.lookupOk ? renderZhuyinToneBadgeHtml(phonText) : '<span class="zy-glyph">查無</span>';
+        return '<button type="button" class="ruby-tile' + (isSelected ? " highlight" : "") + '" data-tile-idx="' + idx + '" style="border:none;cursor:pointer;"><span class="ruby-hz">' + t.hz + '</span><span class="ruby-phon compose-zy-phon">' + phonHtml + '</span></button>';
+      }).join("");
+
+      stage.querySelectorAll("[data-tile-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tile = sharedAppState.composedTiles[Number(btn.getAttribute("data-tile-idx"))];
+          if (!tile || tile.isPunct) return;
+          sharedAppState.selectedChar = tile.hz;
+          sharedAppState.selectedPhon = tile.lookupOk ? tile.ph : "";
+          renderComposeMirror();
+          if (sharedAppState.mode === "zh" && tile.lookupOk && "speechSynthesis" in window) {
+            try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(tile.hz); u.lang = "zh-TW"; u.rate = 0.92; window.speechSynthesis.speak(u); } catch (_) {}
+          }
+        });
+      });
+
+      if (charBadge) charBadge.textContent = sharedAppState.selectedChar ? ("選中字：" + sharedAppState.selectedChar) : "選中字：—";
+      if (readingEl) {
+        readingEl.textContent = !sharedAppState.selectedChar
+          ? "點選上方任一個字，查看同語言讀音與聽發音。"
+          : (sharedAppState.selectedPhon
+              ? ("「" + sharedAppState.selectedChar + "」" + (isTl ? "臺羅拼音" : "國語注音") + "：" + sharedAppState.selectedPhon)
+              : ("「" + sharedAppState.selectedChar + "」示範詞庫暫無收錄，正式版會連線教育部辭典完整查詢。"));
+      }
+      if (practiceTarget) practiceTarget.textContent = sharedAppState.selectedChar ? ("正在練寫「" + sharedAppState.selectedChar + "」") : "請先選一個字";
+      if (practicePanel) practicePanel.classList.toggle("show", !!sharedAppState.practiceOpen);
+      if (quizPanel) quizPanel.classList.toggle("show", !!sharedAppState.quizOpen);
+    }
+
+    function syncComposeAndMainState(newMode) {
+      if (newMode === "zh" || newMode === "tl") sharedAppState.mode = newMode;
+      const langBadge = document.getElementById("compose-mirror-lang");
+      if (langBadge) {
+        langBadge.textContent = sharedAppState.mode === "tl"
+          ? "目前語系：🌾 臺灣臺語（獨立標音・不互譯）"
+          : "目前語系：🇹🇼 臺灣華語（獨立標音・不互譯）";
+      }
+      const sample = getPredictedSentenceForCurrentLang();
+      if (!sharedAppState.composedInput || sharedAppState.composedInput === PREDICTED_BY_LANG.zh || sharedAppState.composedInput === PREDICTED_BY_LANG.tl) {
+        sharedAppState.composedInput = sample;
+        if (composeInputEl) composeInputEl.value = sample;
+      }
+      const res = normalizeAndValidateComposeInput(sharedAppState.composedInput);
+      if (res.ok) {
+        sharedAppState.composedTiles = res.tiles;
+        const matched = res.tiles.find((t) => !t.isPunct && t.lookupOk) || res.tiles.find((t) => !t.isPunct);
+        sharedAppState.selectedChar = matched ? matched.hz : "";
+        sharedAppState.selectedPhon = matched ? (matched.ph || "") : "";
+      }
+      updateSampleHintUi();
+      renderComposeMirror();
+    }
+
+    function openComposeModal() {
+      const backdrop = document.getElementById("elf-compose-backdrop");
+      const shell = document.getElementById("elf-compose-shell");
+      if (!backdrop || !shell) return;
+      updateSampleHintUi();
+      shell.classList.remove("is-closing");
+      shell.style.transform = "";
+      backdrop.classList.add("is-open");
+      renderComposeMirror();
+      if (composeInputEl) composeInputEl.focus();
+    }
+
+    function closeComposeModalWithFlyBack() {
+      const backdrop = document.getElementById("elf-compose-backdrop");
+      const shell = document.getElementById("elf-compose-shell");
+      const trigger = document.getElementById("btn-open-compose");
+      if (!backdrop || !shell) return;
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduceMotion || !trigger) { backdrop.classList.remove("is-open"); return; }
+      const sR = shell.getBoundingClientRect();
+      const tR = trigger.getBoundingClientRect();
+      shell.classList.add("is-closing");
+      shell.style.transform = "translate(" + Math.round((tR.left + tR.width / 2) - (sR.left + sR.width / 2)) + "px, " + Math.round((tR.top + tR.height / 2) - (sR.top + sR.height / 2)) + "px) scale(0.08)";
+      setTimeout(() => {
+        backdrop.classList.remove("is-open");
+        shell.classList.remove("is-closing");
+        shell.style.transform = "";
+        trigger.classList.remove("elf-anchor-pop");
+        void trigger.offsetWidth;
+        trigger.classList.add("elf-anchor-pop");
+      }, 260);
+    }
+
+    document.getElementById("btn-open-compose").addEventListener("click", openComposeModal);
+    document.getElementById("btn-close-compose").addEventListener("click", closeComposeModalWithFlyBack);
+    document.getElementById("btn-fill-sample-compose").addEventListener("click", () => {
+      if (composeInputEl) composeInputEl.value = getPredictedSentenceForCurrentLang();
+      document.getElementById("btn-run-compose").click();
+    });
+    document.getElementById("btn-run-compose").addEventListener("click", () => {
+      const val = composeInputEl ? composeInputEl.value : "";
+      const check = normalizeAndValidateComposeInput(val);
+      if (!check.ok) { setComposeStatusMessage(check.message); return; }
+      sharedAppState.composedInput = val;
+      sharedAppState.composedTiles = check.tiles;
+      const firstWord = check.tiles.find((t) => !t.isPunct);
+      sharedAppState.selectedChar = firstWord ? firstWord.hz : "";
+      sharedAppState.selectedPhon = firstWord && firstWord.lookupOk ? firstWord.ph : "";
+      sharedAppState.quizOpen = false;
+      renderComposeMirror();
+      setComposeStatusMessage(check.hasDropped ? "已完成獨立標音（已略過非中文字元或未收錄字）。" : "已完成獨立標音，可點字聽音、練寫或小測驗。");
+    });
+    document.getElementById("btn-compose-practice").addEventListener("click", () => {
+      sharedAppState.practiceOpen = !sharedAppState.practiceOpen;
+      renderComposeMirror();
+    });
+    document.getElementById("btn-compose-quiz").addEventListener("click", () => {
+      const valid = Array.from(new Set(sharedAppState.composedTiles.filter((t) => !t.isPunct && t.lookupOk && t.ph).map((t) => t.hz)));
+      if (valid.length < 3) { setComposeStatusMessage("自造句玩小測驗至少需要 3 個相異可查字喔！"); return; }
+      const target = sharedAppState.composedTiles.find((t) => valid.includes(t.hz));
+      const dict = sharedAppState.mode === "tl" ? DICT_TL : DICT_ZH;
+      const distractors = Object.entries(dict).filter(([hz, ph]) => hz !== target.hz && ph !== target.ph).slice(0, 2).map(([, ph]) => ph);
+      sharedAppState.quizOpen = true;
+      renderComposeMirror();
+      const qEl = document.getElementById("compose-quiz-q");
+      const optsEl = document.getElementById("compose-quiz-opts");
+      const fbEl = document.getElementById("compose-quiz-fb");
+      qEl.textContent = "自造句小測驗：「" + target.hz + "」的正確標音是哪一個？";
+      optsEl.innerHTML = "";
+      fbEl.className = "quiz-fb";
+      [target.ph, ...distractors].forEach((optVal) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "quiz-opt";
+        b.textContent = optVal;
+        b.addEventListener("click", () => {
+          if (optVal === target.ph) { b.classList.add("is-right"); fbEl.className = "quiz-fb show ok"; fbEl.textContent = "✓ 答對了！"; }
+          else { b.classList.add("is-wrong"); fbEl.className = "quiz-fb show retry"; fbEl.textContent = "再試一次看看喔～"; }
+        });
+        optsEl.appendChild(b);
+      });
+    });
+
+    let _allowProgrammaticCopy = false;
+    document.getElementById("btn-compose-copy").addEventListener("click", async () => {
+      const noteLine = sharedAppState.composedTiles.map((t) => (t.isPunct || !t.ph) ? t.hz : (t.hz + "(" + t.ph + ")")).join(" ");
+      _allowProgrammaticCopy = true;
+      try { if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(noteLine); setComposeStatusMessage("✓ 已複製標音筆記！"); }
+      catch (_) { setComposeStatusMessage("複製失敗，請手動選取文字。"); }
+      finally { _allowProgrammaticCopy = false; }
+    });
+    document.getElementById("btn-compose-speak-char").addEventListener("click", () => {
+      if (sharedAppState.mode === "zh" && sharedAppState.selectedChar && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(sharedAppState.selectedChar);
+        u.lang = "zh-TW";
+        u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      } else {
+        setComposeStatusMessage("已顯示標音與字卡，可對照發音練習。");
+      }
+    });
+    syncComposeAndMainState("zh");
+
+    // 第 4 幕：上架前／上架後雙軌行動區
+    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    const topbarCta = document.getElementById("topbar-cta");
+    const floatingBtn = document.getElementById("floating-cta-btn");
+    const eyebrowEl = document.getElementById("cta-eyebrow");
+    const chromeBtn = document.getElementById("btn-chrome-install");
+    const lineBtn = document.getElementById("btn-line-share");
+    const copyBtn = document.getElementById("btn-copy-link");
+    const hintEl = document.getElementById("device-hint");
+    const titleEl = document.getElementById("cta-title");
+    const stackEl = document.getElementById("cta-stack");
+
+    const rawUrl = window.location.href || "";
+    const pageUrl = /^https?:\/\//i.test(rawUrl) ? rawUrl : CONFIG.PUBLIC_URL;
+    const shareText = CONFIG.IS_LAUNCHED ? CONFIG.SHARE_TEXT_LAUNCHED : CONFIG.SHARE_TEXT_PRELAUNCH;
+    lineBtn.href = "https://line.me/R/msg/text/?" + encodeURIComponent(shareText + "\n" + pageUrl);
+
+    if (!CONFIG.IS_LAUNCHED) {
+      if (topbarCta) topbarCta.textContent = "搶先體驗";
+      if (floatingBtn) floatingBtn.textContent = "搶先預約 ➔";
+      chromeBtn.href = CONFIG.SURVEYCAKE_URL;
+      hintEl.textContent = isMobile
+        ? "📱 手機就能直接填 30 秒預約單，上架馬上寄免費安裝連結給你"
+        : "💻 電腦版整備中，填 30 秒預約單就能優先收到免費安裝連結";
+      chromeBtn.addEventListener("click", (e) => {
+        if (String(CONFIG.SURVEYCAKE_URL || "").includes("請替換")) {
+          e.preventDefault();
+          showToast("💡 請先在程式 CONFIG.SURVEYCAKE_URL 填入你的 SurveyCake 網址喔！");
+        }
+      });
+    } else {
+      if (topbarCta) topbarCta.textContent = "免費安裝";
+      if (floatingBtn) floatingBtn.textContent = "免費安裝 ➔";
+      if (eyebrowEl) eyebrowEl.textContent = "🚀 3 秒把小幫手加進電腦 Chrome";
+      const storeUrl = String(CONFIG.CHROME_STORE_URL || "").trim();
+      const hasValidStoreUrl = /^https?:\/\/(chromewebstore\.google\.com|chrome\.google\.com\/webstore)\/.+/i.test(storeUrl);
+      chromeBtn.href = hasValidStoreUrl ? storeUrl : "#chrome-store-pending";
+      if (isMobile) {
+        titleEl.textContent = "先傳到 LINE 存起來，回家開電腦 3 秒裝好！";
+        hintEl.textContent = "📱 偵測到您正在用手機（此小幫手安裝於電腦版 Chrome）";
+        stackEl.insertBefore(lineBtn, chromeBtn);
+        chromeBtn.textContent = "💻 電腦版 Chrome 安裝頁（回家再點）";
+      } else {
+        titleEl.textContent = "現在就把「臺灣母語隨看學」加進電腦";
+        hintEl.textContent = "💻 偵測到您正在使用電腦，可直接安裝 Chrome 小幫手";
+        chromeBtn.textContent = "👉 免費加入電腦 Chrome（3 秒安裝）";
+      }
+      if (!hasValidStoreUrl) {
+        chromeBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          alert(CONFIG.CHROME_STORE_PENDING_MSG || "申請中，敬請期待!");
+        });
+      }
+    }
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(pageUrl);
+          showToast("✓ 已複製連結！貼到 LINE 或記事本就能隨時打開");
+        }
+      } catch (_) {
+        showToast("已準備好連結：" + pageUrl);
+      }
+    });
+
+    // 反盜用綜合防護
+    (function initAntiTheftGuard() {
+      const lockPage = () => {
+        const lockEl = document.getElementById("copyright-lock");
+        const mainEl = document.querySelector("main");
+        const hdrEl = document.querySelector("header");
+        if (mainEl) mainEl.innerHTML = "";
+        if (hdrEl) hdrEl.style.display = "none";
+        if (lockEl) lockEl.style.display = "flex";
+      };
+      try { if (window.top !== window.self) { lockPage(); return; } } catch (_) { lockPage(); return; }
+      if (Array.isArray(CONFIG.ALLOWED_HOSTS) && CONFIG.ALLOWED_HOSTS.length > 0) {
+        const curHost = (window.location.hostname || "").toLowerCase();
+        if (!CONFIG.ALLOWED_HOSTS.some((h) => curHost === String(h).toLowerCase())) { lockPage(); return; }
+      }
+    })();
+
+    const _isEditableTarget = (el) => el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || !!el.isContentEditable);
+    const blockCopyEvent = (e) => { if (_allowProgrammaticCopy || _isEditableTarget(e.target)) return; e.preventDefault(); };
+    document.addEventListener("contextmenu", blockCopyEvent);
+    document.addEventListener("copy", blockCopyEvent);
+    document.addEventListener("cut", blockCopyEvent);
+    document.addEventListener("dragstart", blockCopyEvent);
+    document.addEventListener("selectstart", blockCopyEvent);
+    window.addEventListener("beforeprint", () => showToast("🌸 本頁內容受版權保護，不支援列印轉載"));
+    document.addEventListener("keydown", (e) => {
+      const k = (e.key || "").toLowerCase();
+      const ctrlOrMeta = e.ctrlKey || e.metaKey;
+      if (_isEditableTarget(e.target) && ctrlOrMeta && ["c", "x", "a", "v"].includes(k)) return;
+      if (ctrlOrMeta && ["c", "x", "a", "u", "s", "p"].includes(k)) { e.preventDefault(); return; }
+      if (k === "f12" || (ctrlOrMeta && e.shiftKey && ["i", "j", "c"].includes(k))) e.preventDefault();
+    }, true);
+  </script>
+</body>
+</html>
