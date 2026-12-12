@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>臺灣母語隨看學｜給電腦族的免費 Chrome 防分心＋無痛學臺語小幫手 🐾🌸</title>
-  <meta name="description" content="上班追片不想被 YouTube 動圖吸走、討厭簡體字幕？免帳號、不收個資，幫 Chrome 加一層專注煞車，順手照教育部辭典補臺語正字與發音。" />
+  <title>臺灣母語隨看學｜給電腦族的無干擾 Chrome 母語隨看學小幫手 🐾🌸</title>
+  <meta name="description" content="上班或放鬆追片不想被雜訊分心、討厭簡體字幕？免帳號、不收個資，先拉上「專注小窗簾」建立專注環境，邊看片邊照教育部辭典補齊臺語正字與發音。" />
   <style>
     :root {
       --bg-paper: #FAF6F0;
@@ -45,9 +45,6 @@
       font-size: 16.5px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      -webkit-user-select: none;
-      user-select: none;
-      -webkit-touch-callout: none;
       padding-bottom: 76px;
     }
 
@@ -362,7 +359,7 @@
       text-decoration: none;
     }
 
-    /* 第 2 幕：互動霧面小窗簾模擬器 */
+    /* 第 2 幕：互動專注小窗簾模擬器 */
     .curtain-demo {
       position: relative;
       border-radius: 16px;
@@ -762,6 +759,7 @@
       padding: 6px 10px 10px;
     }
     .footer a { color: var(--caramel-dark); font-weight: 700; text-decoration: underline; }
+    .quote-pill a { color: var(--caramel-dark); font-weight: 700; text-decoration: underline; }
 
     /* 自造句彈跳視窗（保留完整互動與注音排版） */
     .zy-syllable-wrap { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.05; }
@@ -822,10 +820,9 @@
     }
     .copyright-lock-screen { display: none; position: fixed; inset: 0; z-index: 99999; background: #FAF6F0; padding: 32px 20px; align-items: center; justify-content: center; text-align: center; }
     .copyright-lock-box { max-width: 440px; background: #FFFFFF; border: 2px solid #C47A53; border-radius: 20px; padding: 26px 20px; }
-    .print-only-notice { display: none; }
     @media print {
-      body * { display: none !important; }
-      .print-only-notice { display: block !important; padding: 48px 24px; text-align: center; font-size: 18px; }
+      .floating-cta, .topbar, .scroll-progress-track, .brand-watermark, .toast { display: none !important; }
+      body { padding-bottom: 0; }
     }
     @media (max-width: 640px) {
       .act-card { padding: 20px 15px; }
@@ -860,7 +857,7 @@
       </div>
       <h1>追片不被演算法吸走，<br>順手無痛補齊臺語正字</h1>
       <p class="lead">
-        上班或放鬆看 YouTube、滑社群，順手幫 Chrome 裝上這個免費小幫手——自動擋掉分心動圖與簡體字幕，不用買課背書，邊看邊照<strong>教育部辭典</strong>聽標準臺語與注音。
+        上班或放鬆看 YouTube、滑社群，順手幫 Chrome 裝上這個免費小幫手——開片前先拉上「<strong>專注小窗簾</strong>」減少畫面干擾、將簡體字幕轉回繁體，不用買課背書，邊看邊照<strong>教育部辭典</strong>聽標準臺語與注音。
       </p>
       <div class="trust-row">
         <span class="trust-chip">✓ 完全免費</span>
@@ -888,14 +885,14 @@
       </div>
     </section>
 
-    <!-- ==================== 第 2 幕｜痛點反差：親手拉上霧面小窗簾 ==================== -->
+    <!-- ==================== 第 2 幕｜痛點反差：親手拉上專注小窗簾 ==================== -->
     <section id="act-2" class="act-card" data-act="2">
       <div class="act-head-row">
         <span class="eyebrow sage">🌿 不必戒掉看片，把注意力搶回來</span>
         <span class="act-step-tag">02 / 04</span>
       </div>
       <h2>點一下試試：分心動圖轟炸 vs. 專注小窗簾</h2>
-      <p class="lead">點開影片前先蓋上一層淡淡的霧面小窗簾、隱藏按讚與觀看數，幫自己把無意識連滑的慣性停下來。</p>
+      <p class="lead">點開影片前先拉上一層淡淡的「專注小窗簾」、先收起按讚與觀看數，幫自己把無意識連滑的慣性停下來。</p>
 
       <div class="curtain-toggle-bar">
         <span id="curtain-state-label">目前狀態：<b>🌫️ 已拉上小窗簾（按讚數已隱藏、影片暫停）</b></span>
@@ -929,9 +926,9 @@
       </div>
 
       <div class="mini-diff-list">
-        <div class="mini-diff-item"><b>🌫️ 專注停一秒</b>擋掉 YouTube 自動預覽動圖與按讚雜訊，想看再點播放。</div>
+        <div class="mini-diff-item"><b>🌫️ 專注停一秒</b>用「專注小窗簾」減少預覽動圖與按讚雜訊干擾，想看再點播放。</div>
         <div class="mini-diff-item"><b>🧹 告別簡體字幕</b>自動轉回臺灣繁體與在地慣用語，看著最順眼。</div>
-        <div class="mini-diff-item"><b>🔊 隨點隨聽原音</b>免開新分頁翻字典，點字直接播教育部辭典原音。</div>
+        <div class="mini-diff-item"><b>🔊 隨點隨聽原音</b>免開新分頁翻字典，點字優先播教育部辭典原音。</div>
       </div>
     </section>
 
@@ -990,7 +987,7 @@
       <h2 id="cta-title">不用買課背書，每天在電腦前散步 5 分鐘就夠</h2>
 
       <div class="quote-pill">
-        🚶 <strong>《閱讀的力量》Stephen Krashen：</strong>語言太廣大，不是背單字表背出來的，而是像在城市裡散步一樣，每天自然遇見、先聽懂再開口。
+        🚶 <strong>《閱讀的力量》Stephen Krashen：</strong>語言能力來自大量讀得懂、聽得懂的輸入，不是背出來的。所以學語言就像在城市裡散步：每天自然遇見、先聽懂再開口（<a href="https://www.youtube.com/watch?v=xL9Qz9xNxtY" target="_blank" rel="noopener noreferrer">影片解說</a>）。
       </div>
 
       <details class="more-details">
@@ -998,8 +995,8 @@
         <div class="details-grid">
           <div class="details-box"><b>📖 教育部辭典為準</b>破音字（說服、三分熟）與臺語正字（塗豆、炕肉、割包）皆依辭典。</div>
           <div class="details-box"><b>⚖️ 華臺分寸不踩雷</b>自動提醒「走水、燒水、古意」在華語與臺語的不同意思。</div>
-          <div class="details-box"><b>🔒 免註冊零個資</b>不登入、不錄音、不追蹤瀏覽紀錄，純本機運作最輕量。</div>
-          <div class="details-box"><b>⌨️ 臺語輸入法直達</b>自造句內建教育部臺灣台語輸入法連結，打字查音一次搞定。</div>
+          <div class="details-box"><b>🔒 免註冊零個資</b>不登入、不錄音、不追蹤瀏覽紀錄；標音與小窗簾在本機運作，截圖辨字與回報只在你按下時才連線。</div>
+          <div class="details-box"><b>⌨️ 臺語輸入法直達</b>補充小抄附台語輸入法連結，打字查音一次搞定。</div>
         </div>
       </details>
 
@@ -1019,19 +1016,23 @@
         <p class="cta-subnote">
           支援電腦版 Chrome／Edge（YouTube、Facebook、Instagram、Threads 皆適用）。
         </p>
+        <p class="cta-subnote" style="font-size:12.5px;line-height:1.6;">
+          使用本工具即表示您已了解《<a href="./privacy.html" style="color:var(--caramel-dark);font-weight:700;">臺灣母語隨看學隱私權政策</a>》說明：本工具免帳號、不蒐集個資，於本機端提供無干擾的母語隨看學輔助，搭配「專注小窗簾」減少畫面干擾；截圖辨字與回報建議只在您按下時才連線。
+        </p>
       </div>
     </section>
 
     <footer class="footer">
-      🐾 提攜子孫，陪伴生活｜<a href="https://vocus.cc/post/68483ea2fd897800018f8903" target="_blank" rel="noopener noreferrer">CV教養生活</a> 🌸<br />
+      🐾 提攜子孫，陪伴生活｜<a href="https://vocus.cc/article/6b1cd7e4fd897800014e1759" target="_blank" rel="noopener noreferrer">CV教養生活</a>｜<a href="./privacy.html">隱私權政策</a> 🌸<br />
       音檔與正字基準：中華民國教育部國語辭典・臺灣台語常用詞辭典・萌典<br />
+      本工具為個人開發，與教育部無隸屬關係。讀音、變調與白話字換算僅供學習參考，以教育部辭典為準。<br />
       <span style="display:inline-block;margin-top:4px;">本站與 YouTube、Instagram、Facebook、Threads、TikTok、小紅書、X、Bilibili、Google、SurveyCake 無任何關聯。Copyright © 2026 Vita Huang. All rights reserved.</span>
     </footer>
   </main>
 
   <!-- 底部懸浮細條 -->
   <div class="floating-cta" aria-label="快速行動列">
-    <span class="floating-cta-text">💻 免費 Chrome 防分心＋無痛學臺語小幫手</span>
+    <span class="floating-cta-text">💻 免費電腦版 Chrome 無干擾母語隨看學</span>
     <a id="floating-cta-btn" class="floating-cta-btn" href="#act-4">搶先預約 ➔</a>
   </div>
 
@@ -1041,11 +1042,8 @@
       <div style="font-size:32px;margin-bottom:8px;">🌸🐾</div>
       <h2 style="margin:0 0 10px;font-size:20px;">此頁面受版權保護</h2>
       <p style="margin:0 0 16px;font-size:15px;color:#5E534B;">本頁內容為「CV教養生活｜臺灣母語隨看學」原創設計，禁止未經授權嵌入或轉載搬運。</p>
-      <a href="https://vocus.cc/post/68483ea2fd897800018f8903" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;border-radius:12px;background:#C47A53;color:#FFFFFF;font-weight:800;text-decoration:none;">前往官方原出處 ↗</a>
+      <a href="https://vocus.cc/article/6b1cd7e4fd897800014e1759" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;border-radius:12px;background:#C47A53;color:#FFFFFF;font-weight:800;text-decoration:none;">前往官方原出處 ↗</a>
     </div>
-  </div>
-  <div class="print-only-notice">
-    🌸 臺灣母語隨看學｜CV教養生活 原創內容 🐾<br />本頁內容禁止列印或另存轉載，請直接於原網頁線上免費瀏覽與使用。
   </div>
 
   <!-- 📝 自造句／獨立查音彈跳視窗（淨化保留合法漢字策略） -->
@@ -1101,9 +1099,9 @@
       CHROME_STORE_URL: "https://chromewebstore.google.com/",
       CHROME_STORE_PENDING_MSG: "申請中，敬請期待!",
       PUBLIC_URL: "https://cvdreamlife.github.io/taiwan-mother-tongue-poster/work.html",
-      SHARE_TEXT_PRELAUNCH: "分享一個給電腦族的免費「臺灣母語隨看學」Chrome 小幫手🐾 追片防分心、過濾簡體字幕，還能順手聽教育部標準臺語發音，先玩裡面的 10 秒小測驗超有趣！",
-      SHARE_TEXT_LAUNCHED: "分享一個給電腦族的免費「臺灣母語隨看學」Chrome 小幫手🐾 追片防分心、過濾簡體字幕，還能順手聽教育部標準臺語發音，免帳號不收個資！",
-      ALLOWED_HOSTS: []
+      SHARE_TEXT_PRELAUNCH: "分享一個給電腦族的免費「臺灣母語隨看學」Chrome 小幫手🐾 追片時順手照教育部辭典學臺語正字與發音，搭配「專注小窗簾」減少分心、字幕自動轉回繁體，先玩裡面的 10 秒小測驗超有趣！",
+      SHARE_TEXT_LAUNCHED: "分享一個給電腦族的免費「臺灣母語隨看學」Chrome 小幫手🐾 追片時順手照教育部辭典學臺語正字與發音，搭配「專注小窗簾」減少分心、字幕自動轉回繁體，免帳號不收個資！",
+      ALLOWED_HOSTS: ["cvdreamlife.github.io", "cvdreamlife-github-io.translate.goog", "localhost", "127.0.0.1", ""]
     };
 
     function showToast(msg) {
@@ -1224,7 +1222,7 @@
     });
     renderDemo("zh");
 
-    // 第 2 幕：互動霧面小窗簾
+    // 第 2 幕：互動專注小窗簾
     (function initCurtainDemo() {
       const box = document.getElementById("curtain-demo");
       const label = document.getElementById("curtain-state-label");
@@ -1288,6 +1286,15 @@
       }
     ];
 
+    function shuffleCopy(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+
     function renderQuiz(idx) {
       const item = QUIZZES[idx];
       document.querySelectorAll(".quiz-tab-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
@@ -1298,7 +1305,7 @@
       fbEl.className = "quiz-fb";
       fbEl.textContent = "";
 
-      item.opts.forEach((opt) => {
+      shuffleCopy(item.opts).forEach((opt) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "quiz-opt";
@@ -1340,7 +1347,7 @@
       "逐": "ta̍k", "家": "ke", "做": "tsò", "伙": "hué", "慢": "bān", "好": "hó", "看": "khuànn", "冊": "tsheh", "聽": "thiann", "水": "tsuí",
       "火": "hué", "塗": "thôo", "豆": "tāu", "炕": "khòng", "肉": "bah", "茶": "tê", "大": "tuā", "的": "ê", "杯": "pue", "一": "tsi̍t",
       "想": "siūnn", "買": "bé", "欲": "beh", "莫": "mài", "珍": "tin", "珠": "tsu", "奶": "ling", "冰": "ping", "糖": "thn̂g", "半": "puànn",
-      "我": "guá", "你": "lí", "他": "i", "去": "khì", "來": "lâi", "有": "ū", "沒": "bô", "是": "sī"
+      "我": "guá", "你": "lí", "伊": "i", "他": "thann", "去": "khì", "來": "lâi", "有": "ū", "無": "bô", "沒": "bu̍t", "是": "sī"
     };
     const ALLOWED_PUNCT_MAP = { ".": "。", "．": "．", "。": "。", ",": "，", "，": "，", "、": "、", "!": "！", "！": "！", "?": "？", "？": "？", ":": "：", "：": "：" };
     const PREDICTED_BY_LANG = {
@@ -1545,7 +1552,7 @@
       if (valid.length < 3) { setComposeStatusMessage("自造句玩小測驗至少需要 3 個相異可查字喔！"); return; }
       const target = sharedAppState.composedTiles.find((t) => valid.includes(t.hz));
       const dict = sharedAppState.mode === "tl" ? DICT_TL : DICT_ZH;
-      const distractors = Object.entries(dict).filter(([hz, ph]) => hz !== target.hz && ph !== target.ph).slice(0, 2).map(([, ph]) => ph);
+      const distractors = shuffleCopy(Array.from(new Set(Object.entries(dict).filter(([hz, ph]) => hz !== target.hz && ph !== target.ph).map(([, ph]) => ph)))).slice(0, 2);
       sharedAppState.quizOpen = true;
       renderComposeMirror();
       const qEl = document.getElementById("compose-quiz-q");
@@ -1554,7 +1561,7 @@
       qEl.textContent = "自造句小測驗：「" + target.hz + "」的正確標音是哪一個？";
       optsEl.innerHTML = "";
       fbEl.className = "quiz-fb";
-      [target.ph, ...distractors].forEach((optVal) => {
+      shuffleCopy([target.ph, ...distractors]).forEach((optVal) => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "quiz-opt";
@@ -1662,6 +1669,7 @@
         const hdrEl = document.querySelector("header");
         if (mainEl) mainEl.innerHTML = "";
         if (hdrEl) hdrEl.style.display = "none";
+        document.querySelectorAll(".floating-cta, .scroll-progress-track, #elf-compose-backdrop, #toast").forEach((el) => el.remove());
         if (lockEl) lockEl.style.display = "flex";
       };
       try { if (window.top !== window.self) { lockPage(); return; } } catch (_) { lockPage(); return; }
@@ -1671,21 +1679,10 @@
       }
     })();
 
-    const _isEditableTarget = (el) => el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || !!el.isContentEditable);
-    const blockCopyEvent = (e) => { if (_allowProgrammaticCopy || _isEditableTarget(e.target)) return; e.preventDefault(); };
-    document.addEventListener("contextmenu", blockCopyEvent);
-    document.addEventListener("copy", blockCopyEvent);
-    document.addEventListener("cut", blockCopyEvent);
-    document.addEventListener("dragstart", blockCopyEvent);
-    document.addEventListener("selectstart", blockCopyEvent);
-    window.addEventListener("beforeprint", () => showToast("🌸 本頁內容受版權保護，不支援列印轉載"));
-    document.addEventListener("keydown", (e) => {
-      const k = (e.key || "").toLowerCase();
-      const ctrlOrMeta = e.ctrlKey || e.metaKey;
-      if (_isEditableTarget(e.target) && ctrlOrMeta && ["c", "x", "a", "v"].includes(k)) return;
-      if (ctrlOrMeta && ["c", "x", "a", "u", "s", "p"].includes(k)) { e.preventDefault(); return; }
-      if (k === "f12" || (ctrlOrMeta && e.shiftKey && ["i", "j", "c"].includes(k))) e.preventDefault();
-    }, true);
+    // 只防拖曳圖片；文字可自由選取、複製與列印，方便讀者分享介紹（著作權以 LICENSE 與浮水印宣示）
+    document.addEventListener("dragstart", (e) => {
+      if (e.target && e.target.tagName === "IMG") e.preventDefault();
+    });
   </script>
 </body>
 </html>
