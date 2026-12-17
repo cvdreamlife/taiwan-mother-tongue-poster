@@ -186,7 +186,7 @@
       <p class="meta">最後更新日期：2026 年 12 月 17 日｜開發者：Vita Huang（CV教養生活）</p>
 
       <div class="summary-box">
-        <strong>重點摘要：</strong>《臺灣母語隨看學》無需註冊或登入帳號，<strong>不蒐集、不出售、不追蹤任何個人身分資料或瀏覽紀錄</strong>。字幕標音、簡繁轉換與「專注小窗簾」都在您的電腦瀏覽器裡運作。只有在<strong>查辭典、您按下「📸 截圖辨字」、或您送出回報與勾選分享的讀音修正</strong>時，才會連線外部服務，且只傳送完成該功能所需的最少內容（詳見第三條；朗讀語音另見第三條第 5 點）。
+        <strong>重點摘要：</strong>《臺灣母語隨看學》無需註冊或登入帳號，<strong>不蒐集、不出售、不追蹤任何個人身分資料或瀏覽紀錄</strong>。字幕標音、簡繁轉換與「專注小窗簾」都在您的電腦瀏覽器裡運作。只有在<strong>查辭典、您按下「📸 截圖辨字」、您送出回報與勾選分享的讀音修正，或您勾選「傳送錯誤紀錄」後程式出錯</strong>時，才會連線外部服務，且只傳送完成該功能所需的最少內容（詳見第三條；朗讀語音另見第三條第 5 點）。
       </div>
 
       <h2>一、我們蒐集哪些資料？</h2>
@@ -195,9 +195,9 @@
       <h2>二、本機處理與本機儲存</h2>
       <ul>
         <li><strong>只在電腦本機處理：</strong>網頁文字的簡轉繁、臺灣華語注音／台語羅馬拼音標示，以及「專注小窗簾」與先收起互動數據（如按讚數、觀看數），均在您電腦的瀏覽器本機端即時處理。</li>
-        <li><strong>設定與學習紀錄只存在您的電腦裡：</strong>設定與學習紀錄（語言與顯示設定、讀音選擇、小測驗紀錄、收藏字、辭典快取）只存在瀏覽器內建的 chrome.storage.local（只有本擴充元件讀得到，網站讀不到），不上傳、不同步；移除擴充元件或清除瀏覽資料即會刪除。「🎞️ 共讀提問」裡您的判斷只放在這一頁的記憶體，不儲存；本擴充元件不會自動判斷影片是否為 AI 生成。</li>
+        <li><strong>設定與學習紀錄只存在您的電腦裡：</strong>設定與學習紀錄（語言、顯示與錯誤回報設定、讀音選擇、小測驗紀錄、收藏字、辭典快取）只存在瀏覽器內建的 chrome.storage.local（只有本擴充元件讀得到，網站讀不到），不上傳、不同步；移除擴充元件或清除瀏覽資料即會刪除。「🎞️ 共讀提問」裡您的判斷只放在這一頁的記憶體，不儲存；本擴充元件不會自動判斷影片是否為 AI 生成。</li>
         <li><strong>羅馬字貼文補漢字：</strong>貼文只用羅馬字寫時，小窗簾會先問您這是哪種語言；您選「台語」後，才用擴充元件內建的臺灣台語羅馬字反查資料（取自教育部《臺灣台語常用詞辭典》開放資料，CC BY-ND 3.0 TW）在電腦本機補回漢字，<strong>不連線</strong>。您選的語言只在這次瀏覽有效，<strong>不會儲存</strong>。</li>
-        <li><strong>不自動回傳錯誤紀錄：</strong>本版本已關閉背景錯誤日誌回傳，程式錯誤不會自動傳送給開發者。</li>
+        <li><strong>錯誤紀錄預設不回傳：</strong>只有您在 ⚙️ 主語言設定勾選「🛠️ 傳送錯誤紀錄」後，程式出錯時才會送出（內容見第三條第 7 點）；不勾就不送。</li>
       </ul>
 
       <h2>三、什麼時候會連線外部服務？傳送哪些內容？</h2>
@@ -209,6 +209,7 @@
         <li><strong>4. 讀音修正與詞庫共創：</strong>當您在單字卡手動選定破音字讀音<strong>並勾選「匿名分享此 2–4 字詞組」</strong>（預設不勾選），或在「字典查無此字」視窗按下修正／移除時，會傳送<strong>該字所在的 2–4 字局部短詞、您選定的讀音或修正字，以及平台名稱</strong>，用於改善詞庫。不勾選分享時，選定的讀音只套用在您自己的畫面上，不會送出。不包含網址、帳號或整句字幕。</li>
         <li><strong>5. 朗讀使用瀏覽器內建語音：</strong>華語朗讀使用瀏覽器內建的語音功能，本擴充元件會<strong>優先選用電腦本機的臺灣語音</strong>，此時文字不會離開您的電腦。若您的電腦沒有本機臺灣語音，瀏覽器可能改用其線上語音（例如 Chrome 的 Google 語音、Edge 的線上自然語音），此時<strong>要朗讀的文字會由瀏覽器送往該語音服務合成聲音</strong>，適用 Google 或 Microsoft 的隱私權政策；本擴充元件不會另外接收或保存這些內容。</li>
         <li><strong>6. 台語輸入法連結：</strong>「爸媽臺灣台語補充小抄」頁面裡的輸入法連結，<strong>只有在您點擊時</strong>才會在新分頁開啟教育部網站或 App Store 等官方頁面，由瀏覽器直接前往；本擴充元件不會傳送任何資料。小抄頁面本身完全在您的電腦本機顯示。</li>
+        <li><strong>7. 錯誤紀錄（預設關閉）：</strong><strong>只有在您於 ⚙️ 主語言設定勾選「🛠️ 傳送錯誤紀錄」後</strong>，本擴充元件出錯時，才會經由 Google Apps Script 送出：出錯的程式位置、錯誤訊息、平台名稱（例如「YouTube」）與時間。送出前會先拿掉網址、貼文或字幕文字、信箱與長串數字；不含帳號、瀏覽紀錄或任何可識別您的資料。同一頁最多送 5 筆，取消勾選就停止。這些紀錄只用來找出並修正程式錯誤。</li>
       </ul>
 
       <h2>四、網站存取權限（Host Permissions）說明</h2>
@@ -240,7 +241,7 @@
       <p class="meta">Last Updated: December 17, 2026 | Developer: Vita Huang (CV教養生活)</p>
 
       <div class="summary-box">
-        <strong>Summary:</strong> Taiwan Mother Tongue Companion (臺灣母語隨看學) requires no account or login. We <strong>do not collect, sell, or track any personally identifiable information or browsing history</strong>. Phonetic annotations, Traditional Chinese conversion, and the soft focus overlay run locally in your browser. The extension contacts external services <strong>only to look up dictionaries, when you press "📸 Screenshot OCR", or when you submit feedback or a pronunciation correction you chose to share</strong>, and sends only the minimum content needed for that feature (see Section 3; for read-aloud voices, see item 5 of Section 3).
+        <strong>Summary:</strong> Taiwan Mother Tongue Companion (臺灣母語隨看學) requires no account or login. We <strong>do not collect, sell, or track any personally identifiable information or browsing history</strong>. Phonetic annotations, Traditional Chinese conversion, and the soft focus overlay run locally in your browser. The extension contacts external services <strong>only to look up dictionaries, when you press "📸 Screenshot OCR", when you submit feedback or a pronunciation correction you chose to share, or when an error occurs after you turn on "Send error reports"</strong>, and sends only the minimum content needed for that feature (see Section 3; for read-aloud voices, see item 5 of Section 3).
       </div>
 
       <h2>1. Data Collection</h2>
@@ -249,9 +250,9 @@
       <h2>2. Local Processing &amp; Local Storage</h2>
       <ul>
         <li><strong>Local Processing:</strong> Converting simplified characters to Traditional Chinese, displaying Taiwanese Mandarin (Zhuyin) or Taiwanese Hokkien (Tâi-lô) annotations, and applying the soft focus overlay (including hiding engagement counters) are performed locally within your browser.</li>
-        <li><strong>Local Storage:</strong> Settings and study records (language and display settings, pronunciation choices, quiz records, saved characters, dictionary cache) are kept only in the browser's chrome.storage.local, which only this extension can read (websites cannot). They are never uploaded or synced, and are removed when you uninstall the extension or clear browsing data. Your answer to the co-reading question stays in this page's memory only and is not saved; the extension does not decide by itself whether a video is AI-generated.</li>
+        <li><strong>Local Storage:</strong> Settings and study records (language, display, and error-report settings, pronunciation choices, quiz records, saved characters, dictionary cache) are kept only in the browser's chrome.storage.local, which only this extension can read (websites cannot). They are never uploaded or synced, and are removed when you uninstall the extension or clear browsing data. Your answer to the co-reading question stays in this page's memory only and is not saved; the extension does not decide by itself whether a video is AI-generated.</li>
         <li><strong>Han characters for romanized posts:</strong> When a post is written only in romanization, the side panel first asks you which language it is. Only after you choose Taiwanese does the extension fill in Han characters, using a lookup table bundled inside the extension (built from the Ministry of Education's Dictionary of Frequently-Used Taiwan Taigi open data, CC BY-ND 3.0 TW). This happens locally on your computer <strong>with no network connection</strong>. Your language choice applies only to the current visit and is <strong>not saved</strong>.</li>
-        <li><strong>No automatic error reporting:</strong> Background error logging is disabled in this version; errors are not sent to the developer automatically.</li>
+        <li><strong>Error reports are off by default:</strong> Errors are sent only after you check "🛠️ Send error reports" in ⚙️ language settings (see item 7 of Section 3). If you leave it unchecked, nothing is sent.</li>
       </ul>
 
       <h2>3. When the Extension Contacts External Services, and What It Sends</h2>
@@ -263,6 +264,7 @@
         <li><strong>4. Pronunciation corrections and shared lexicon:</strong> When you manually choose a pronunciation for a polyphonic character on the word card <strong>and tick "share this 2–4 character phrase anonymously"</strong> (unticked by default), or press correct or remove in the "character not found" dialog, the extension sends <strong>the surrounding 2–4 character snippet, the pronunciation or correction you chose, and the platform name</strong> to improve the lexicon. If the box is left unticked, your chosen pronunciation only applies on your own screen and nothing is sent. No URLs, account details, or full subtitles are included.</li>
         <li><strong>5. Read-aloud uses the browser's built-in voices:</strong> Mandarin read-aloud uses the browser's built-in speech feature. The extension <strong>prefers a Taiwanese voice installed locally on your computer</strong>, in which case the text never leaves your device. If no local Taiwanese voice is available, the browser may use an online voice instead (such as Google voices in Chrome or online natural voices in Edge); in that case <strong>the text to be read is sent by the browser to that speech service</strong> and is governed by Google's or Microsoft's privacy policy. The extension itself does not receive or store this content.</li>
         <li><strong>6. Taiwanese input method links:</strong> Links in the "Parents' Taiwanese Supplement" page open the Ministry of Education site, the App Store or other official pages in a new tab <strong>only when you click them</strong>; your browser goes there directly and the extension sends no data. The page itself is displayed entirely on your device.</li>
+        <li><strong>7. Error reports (off by default):</strong> <strong>Only after you check "🛠️ Send error reports" in ⚙️ language settings</strong>, the extension sends, through Google Apps Script, where an error happened in its code, the error message, the platform name (for example "YouTube"), and the time. Before sending, it removes URLs, post or subtitle text, email addresses, and long numbers; it never includes an account, browsing history, or anything that identifies you. At most 5 reports are sent per page, and unchecking the option stops them. These reports are used only to find and fix bugs.</li>
       </ul>
 
       <h2>4. Host Permissions</h2>
