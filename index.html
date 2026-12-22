@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>臺灣母語隨看學｜給國小家長的無干擾 Chrome 母語學習小幫手 🐾🌸</title>
+  <title>給國小家長的 免費電腦版 Chrome 臺灣母語隨看學｜先停一下、再邊看邊學的母語小幫手</title>
   <meta name="description" content="孩子用電腦看影片，不必再當黑臉盯螢幕！免帳號、不收個資，先拉上「專注小窗簾」減少畫面干擾，再照教育部辭典輕鬆學臺灣華語注音與台語正字。" />
   <style>
     :root {
@@ -636,6 +636,101 @@
       margin: 0 0 14px;
       text-align: left;
     }
+    /* 第 232 項：標題改成「大字主題＋緞帶副標」（參考募資頁的標題做法，純 CSS，沒有用圖片） */
+    .big-head { margin: 6px 0 6px; font-size: clamp(30px, 7vw, 44px); line-height: 1.15; font-weight: 900; letter-spacing: 0.02em;
+      color: var(--caramel); text-align: center;
+      text-shadow: 2px 2px 0 #fff, -2px 2px 0 #fff, 2px -2px 0 #fff, -2px -2px 0 #fff, 0 3px 0 #fff, 5px 6px 0 rgba(166, 94, 56, 0.28); }
+    .big-head.sage { color: var(--sage); text-shadow: 2px 2px 0 #fff, -2px 2px 0 #fff, 2px -2px 0 #fff, -2px -2px 0 #fff, 0 3px 0 #fff, 5px 6px 0 rgba(59, 86, 62, 0.25); }
+    .ribbon { position: relative; display: block; width: fit-content; max-width: 100%; margin: 4px auto 14px; padding: 7px 22px 7px 40px;
+      background: #fff; border: 2px solid var(--ink-main); border-radius: 4px; box-shadow: 4px 4px 0 rgba(47, 41, 37, 0.12);
+      font-size: clamp(16px, 3.8vw, 20px) !important; line-height: 1.45; font-weight: 800; color: var(--ink-main); text-align: center; }
+    .ribbon::before { content: "🐾"; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 16px; }
+    .ribbon.small { font-size: clamp(13.5px, 3.2vw, 15.5px) !important; }
+    /* 第 235 項（使用者選樣式 4）：上面一行紅色小字＋橫線，下面黑色大字＋淡紅底線 */
+    .ribbon, .ribbon.small { display: block; width: auto; margin: 14px auto 2px; padding: 0; background: none; border: none; border-radius: 0; box-shadow: none;
+      font-size: clamp(14px, 3.4vw, 16px) !important; line-height: 1.5; font-weight: 800; color: #D9534F; text-align: center; }
+    .ribbon::before { content: none; }
+    .ribbon::after { content: ""; display: inline-block; width: 56px; height: 2px; background: #D9534F; vertical-align: middle; margin-left: 10px; }
+    .ribbon br { display: none; }
+    @media (max-width: 600px) { .ribbon br { display: inline; } }
+    .big-head, .big-head.sage { margin: 2px 0 14px; padding-bottom: 10px; color: var(--ink-main); text-shadow: none;
+      font-family: "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", serif; font-size: clamp(26px, 6.4vw, 38px); letter-spacing: 0.03em;
+      background: linear-gradient(90deg, transparent, #D9534F, transparent) no-repeat center bottom / 70% 2px; }
+    /* 第 236 項：反向提醒——不喜歡每滑到新影片／貼文就被小窗簾停一下的人，別安裝 */
+    .warn-box { margin: 14px 0 6px; padding: 14px 16px; border: 2px solid #D9534F; border-radius: 12px; background: #FFF5F4; text-align: center; }
+    .warn-box b { display: block; font-size: clamp(17px, 4vw, 21px); font-weight: 900; color: #C9302C; margin-bottom: 4px; }
+    .warn-box span { font-size: 14.5px; color: var(--ink-sub); line-height: 1.6; }
+    .warn-line { margin: 10px 0 0; font-size: 13.5px; font-weight: 800; color: #C9302C; text-align: center; }
+    /* 第 239 項：擴充功能在瀏覽器的位置示意圖（純 CSS 畫，沒有瀏覽器商標） */
+    .pos-map { margin: 18px 0 8px; text-align: left; }
+    .bw { border: 2px solid #5E534B; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 8px 20px rgba(84,60,42,.10); position: relative; }
+    .bw-top { display: flex; align-items: center; gap: 8px; padding: 7px 10px; background: #EDE7E0; border-bottom: 1px solid #D8CEC3; }
+    .bw-dots { display: flex; gap: 5px; } .bw-dots i { width: 10px; height: 10px; border-radius: 50%; background: #C9BFB4; display: block; }
+    .bw-url { flex: 1; background: #fff; border-radius: 999px; padding: 4px 12px; font-size: 12px; color: #8B7F75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bw-ico { position: relative; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; background: #fff; border: 1px solid #D8CEC3; flex: 0 0 auto; }
+    .bw-ico img { width: 18px; height: 18px; border-radius: 4px; }
+    .bw-ico.hl { outline: 3px solid #D9534F; outline-offset: 1px; }
+    .bw-body { display: flex; min-height: 230px; }
+    .bw-page { flex: 1 1 62%; padding: 12px; position: relative; background: #FAF6F0; }
+    .bw-video { position: relative; border-radius: 8px; background: linear-gradient(135deg,#F1C48E,#D98C5F); height: 150px; display: flex; align-items: center; justify-content: center; }
+    .bw-curtain { background: rgba(255,253,249,.94); border: 2px dashed #C47A53; border-radius: 10px; padding: 8px 12px; text-align: center; font-size: 12.5px; font-weight: 800; color: #5E534B; outline: 3px solid #D9534F; outline-offset: 3px; }
+    .bw-curtain span { display: inline-block; margin-top: 5px; background: #C47A53; color: #fff; border-radius: 999px; padding: 2px 10px; font-size: 11.5px; }
+    .bw-lines i { display: block; height: 8px; border-radius: 4px; background: #E7DDD1; margin-top: 9px; } .bw-lines i:nth-child(2){ width: 70%; }
+    .bw-drawer { flex: 0 0 36%; border-left: 2px solid #C47A53; background: #FFFDF9; padding: 10px; outline: 3px solid #D9534F; outline-offset: -4px; }
+    .bw-drawer .t { font-size: 12.5px; font-weight: 900; color: #A65E38; margin-bottom: 8px; }
+    .bw-drawer .ch { display: flex; flex-wrap: wrap; gap: 6px; font-size: 20px; font-weight: 800; color: #2F2925; }
+    .bw-drawer .ch span { display: inline-flex; align-items: center; gap: 1px; } .bw-drawer .ch small { font-size: 9px; color: #C47A53; writing-mode: vertical-rl; }
+    .num { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #D9534F; color: #fff; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,.2); z-index: 2; }
+    .bw-ico .num { top: -12px; right: -10px; }
+    .pos-legend { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pos-legend li { background: #fff; border: 1px solid var(--border-warm); border-radius: 10px; padding: 8px 10px 8px 38px; position: relative; font-size: 13.5px; line-height: 1.55; color: var(--ink-sub); }
+    .pos-legend li b { color: var(--ink-main); }
+    .pos-legend li .num { left: 9px; top: 9px; }
+    .pos-narrow { display: flex; gap: 14px; align-items: center; margin-top: 14px; }
+    .pos-narrow .bw { flex: 0 0 160px; } .pos-narrow .bw-top { padding: 4px 6px; } .pos-narrow .bw-url { font-size: 9px; padding: 1px 6px; }
+    .pos-narrow .nb { height: 120px; display: flex; flex-direction: column; } .pos-narrow .nb .up { flex: 1; background: #FAF6F0; } .pos-narrow .nb .down { flex: 1; background: #FFFDF9; border-top: 2px solid #C47A53; outline: 3px solid #D9534F; outline-offset: -4px; font-size: 10px; font-weight: 800; color: #A65E38; padding: 5px; }
+    .pos-narrow p { margin: 0; font-size: 13.5px; color: var(--ink-sub); line-height: 1.6; }
+    @media (max-width: 600px) { .pos-legend { grid-template-columns: 1fr; } .bw-body { min-height: 190px; } .bw-video { height: 120px; } .bw-drawer .ch { font-size: 16px; } .pos-narrow { flex-direction: column; align-items: flex-start; } }
+    /* 第 222 項：實際畫面頁籤（資料夾頁籤）與示範 GIF */
+    .demo-gif { display:block; width:100%; height:auto; aspect-ratio:auto; border-radius:14px; border:1px solid var(--border-warm); background:#FAF6F0; }
+    .demo-gif-note { font-size:12.5px; color:var(--ink-sub); margin:6px 2px 0; text-align:left; line-height:1.5; }
+    .folder-tabs { margin-top:18px; text-align:left; }
+    .folder-tabs-title { font-size:15px; font-weight:800; color:var(--ink-main); margin:0 0 8px; }
+    .folder-tab-row { display:flex; flex-wrap:nowrap; overflow-x:auto; gap:4px; border-bottom:2px solid var(--caramel-dark); padding-left:6px; }
+    .folder-tab { flex:0 0 auto; white-space:nowrap; border:1px solid var(--border-warm); border-bottom:none; background:#F3ECE3; color:var(--ink-sub); font-size:13.5px; font-weight:700; padding:7px 8px; border-radius:10px 10px 0 0; cursor:pointer; font-family:inherit; }
+    .folder-tab.active { background:var(--caramel-dark); color:#fff; border-color:var(--caramel-dark); }
+    .folder-panel { display:none; background:#FFFDF9; border:1px solid var(--border-warm); border-top:none; border-radius:0 0 14px 14px; padding:12px; }
+    .folder-panel.active { display:block; }
+    /* 第 226 項：手機寬度放不下時，頁籤排成 2 行（每行 3 個） */
+    @media (max-width: 600px) {
+      .folder-tab-row { flex-wrap:wrap; overflow-x:visible; row-gap:4px; }
+      .folder-tab { flex:1 1 30%; min-width:0; text-align:center; padding:7px 2px; font-size:12.5px !important; border-radius:10px 10px 0 0; border-bottom:1px solid var(--border-warm); }
+      .folder-tab.active { border-bottom-color:var(--caramel-dark); }
+    }
+    /* 第 237 項：平板寬度頁籤分兩層；第 241 項：頁籤變 8 個，電腦寬度也一起排兩層（4＋4） */
+    @media (min-width: 601px) {
+      .folder-tab-row { flex-wrap:wrap; overflow-x:visible; row-gap:4px; }
+      .folder-tab { flex:1 1 22%; text-align:center; border-bottom:1px solid var(--border-warm); }
+      .folder-tab.active { border-bottom-color:var(--caramel-dark); }
+    }
+    .roman-demo { margin-top:18px; text-align:left; }
+    .roman-demo p { margin:0 0 10px; font-size:14px; color:var(--ink-main); }
+    .folder-panel p { margin:0 0 10px; font-size:14px; color:var(--ink-main); }
+    /* 第 221 項（使用者決定）：說明區直接展開，不用點 */
+    div.more-details {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--border-warm);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+    div.more-details .more-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink-main);
+      margin: 0 0 4px;
+    }
     details.more-details {
       background: rgba(255, 255, 255, 0.82);
       border: 1px solid var(--border-warm);
@@ -862,7 +957,8 @@
         <span class="eyebrow">💻 給家裡有國小生用電腦看片的爸媽</span>
         <span class="act-step-tag">01 / 04</span>
       </div>
-      <h1>孩子用電腦看影片，<br>不必再當黑臉盯螢幕</h1>
+      <h1 class="ribbon">華台版｜孩子用電腦看影片，<br>不必再當黑臉盯螢幕</h1>
+      <div class="big-head">追片順手學母語</div>
       <p class="lead">
         孩子上小學開始用電腦查資料、看 YouTube，順手幫 Chrome 裝上這個免費小幫手——看影片時先拉上「<strong>專注小窗簾</strong>」減少畫面干擾，讓孩子專心在字幕裡認識<strong>臺灣注音與教育部標準台語</strong>。
       </p>
@@ -870,21 +966,6 @@
         <span class="trust-chip">✓ 完全免費</span>
         <span class="trust-chip">✓ 免帳號・不收個資</span>
         <span class="trust-chip">✓ 電腦版 Chrome／Edge 專用</span>
-      </div>
-
-      <!-- 首屏核心微操作：華語 ↔ 台語即時切換 -->
-      <div class="demo-shell" aria-label="首屏即時語系切換體驗">
-        <div class="demo-controls">
-          <div class="seg-group" role="group" aria-label="語系切換">
-            <button type="button" id="demo-btn-zh" class="seg-btn active-zh">🇹🇼 臺灣華語</button>
-            <button type="button" id="demo-btn-tl" class="seg-btn">🌾 點我看台語</button>
-          </div>
-          <button type="button" id="demo-speak-btn" class="speak-btn">🔊 試聽華語朗讀</button>
-        </div>
-        <div class="demo-stage">
-          <div id="demo-ruby-line" class="ruby-line"></div>
-          <div id="demo-note" class="demo-note"></div>
-        </div>
       </div>
 
       <div class="swipe-cue">
@@ -898,45 +979,113 @@
         <span class="eyebrow sage">🌿 不禁止看螢幕，把主控權還給家裡</span>
         <span class="act-step-tag">02 / 04</span>
       </div>
-      <h2>點一下試試：演算法轟炸 vs. 專注小窗簾</h2>
+      <h2 class="ribbon">看一下就懂：演算法轟炸 vs. 專注小窗簾</h2>
+      <div class="big-head sage">專注小窗簾</div>
       <p class="lead">不用跟孩子搶滑鼠，看影片時先拉上一層淡淡的「專注小窗簾」，練習「想清楚再點播放」。</p>
 
-      <div class="curtain-toggle-bar">
-        <span id="curtain-state-label">目前狀態：<b>🌫️ 已拉上小窗簾（按讚數已隱藏、影片暫停）</b></span>
-        <button type="button" id="btn-toggle-curtain" class="curtain-action-btn secondary">切換狀態</button>
-      </div>
-
-      <div id="curtain-demo" class="curtain-demo is-locked">
-        <div class="curtain-video-bg">
-          <div class="mock-video-top">
-            <span>▶ YouTube 推薦短片</span>
-            <div class="mock-metrics">
-              <span class="mock-metric-pill" id="mock-likes">··· 個讚</span>
-              <span class="mock-metric-pill" id="mock-views">··· 次觀看</span>
-            </div>
-          </div>
-          <div class="mock-video-center">
-            <div style="font-size:30px;">🎬 🍜 🐾</div>
-            <div class="mock-video-sub">「今天吃刈包配四神湯！」</div>
-          </div>
-        </div>
-        <div class="curtain-overlay">
-          <div class="curtain-card">
-            <div style="font-size:12px;font-weight:800;color:var(--caramel-dark);">🌸 CV教養生活・溫柔煞車 🐾</div>
-            <div class="curtain-msg">🌿 先停一下！這是你真的想看的嗎？</div>
-            <div class="curtain-btn-row">
-              <button type="button" id="btn-curtain-unlock" class="curtain-action-btn primary">我想繼續看</button>
-              <button type="button" id="btn-curtain-rest" class="curtain-action-btn secondary">關掉去玩別的</button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <img width="631" height="262" class="demo-gif" src="images/index_curtain.gif" alt="示範動畫：拉上專注小窗簾時影片暫停、按讚數隱藏，按「我想繼續看」才播放，可以來回切換" loading="lazy">
+      <p class="demo-gif-note">▶ 動畫自動播放，不用點。</p>
 
       <div class="mini-diff-list">
         <div class="mini-diff-item"><b>🌫️ 溫柔停一秒</b>點「我想繼續看」才播放，不再無意識連滑。</div>
         <div class="mini-diff-item"><b>🧹 換回臺灣繁體</b>自動過濾簡體字與不熟的用語，顧好國小注音。</div>
-        <div class="mini-diff-item"><b>🔊 點字聽辭典音</b>讀音以教育部辭典為準，辭典沒收的字會改用電腦語音。破音字和截圖辨字由程式判斷，難免出錯，看到怪怪的可以按回報。</div>
+        <div class="mini-diff-item"><b>🔊 點字聽辭典音</b>讀音以教育部辭典為準，辭典沒收音檔的字顯示「暫無音檔」，不用電腦語音頂替。破音字和截圖辨字由程式判斷，難免出錯，看到怪怪的可以按回報。</div>
       </div>
+
+      <div class="warn-box">
+        <b>⚠️ 不喜歡每滑到一支新影片、一則新貼文，就先被小窗簾停一下的人——千萬別安裝！</b>
+        <span>小窗簾就是要讓你每一次都「先停一下、想清楚再看」，這是它的用意，不是故障。</span>
+      </div>
+
+      <!-- 第 239 項：擴充功能和瀏覽器的相對位置、小圖示位置（示意圖） -->
+      <div class="pos-map">
+        <div class="ribbon small">第一次安裝先看這裡：擴充功能會出現在哪裡？</div>
+        <div class="big-head">位置在哪裡</div>
+        <div class="bw" role="img" aria-label="瀏覽器示意圖：右上角有拼圖圖示和肉球小圖示，影片上蓋著專注小窗簾，畫面右側是共讀小窗">
+          <div class="bw-top">
+            <div class="bw-dots"><i></i><i></i><i></i></div>
+            <div class="bw-url">影片網站／社群網站的網址</div>
+            <div class="bw-ico hl"><img src="images/toolbar_paw_32.png" alt="肉球小圖示" width="18" height="18"><span class="num">2</span></div>
+            <div class="bw-ico hl">🧩<span class="num">1</span></div>
+            <div class="bw-ico">⋮</div>
+          </div>
+          <div class="bw-body">
+            <div class="bw-page">
+              <div class="bw-video"><div class="bw-curtain">🌿 先停一下！這是你真的想看的嗎？<br><span>我想繼續看</span></div><span class="num" style="left:-8px;top:-8px;">3</span></div>
+              <div class="bw-lines"><i></i><i></i></div>
+            </div>
+            <div class="bw-drawer" style="position:relative;"><span class="num" style="left:-12px;top:8px;">4</span>
+              <div class="t">🌸 臺灣母語隨看學</div>
+              <div class="ch"><span>今<small>ㄐㄧㄣ</small></span><span>天<small>ㄊㄧㄢ</small></span><span>吃<small>ㄔ</small></span><span>刈<small>ㄧˋ</small></span><span>包<small>ㄅㄠ</small></span></div>
+            </div>
+          </div>
+        </div>
+        <ol class="pos-legend">
+          <li><span class="num">1</span><b>🧩 拼圖圖示</b>：網址列右邊。點開找到「臺灣母語隨看學」，按旁邊的 📌 釘選。</li>
+          <li><span class="num">2</span><b>肉球小圖示</b>：釘選後固定在網址列旁邊。按它打開小視窗，有「📸 截圖辨字」和語言切換；也可以按 Alt+Shift+S 截圖辨字。</li>
+          <li><span class="num">3</span><b>專注小窗簾</b>：蓋在影片或貼文上，按「我想繼續看」才播放。</li>
+          <li><span class="num">4</span><b>共讀小窗</b>：從畫面右側出現，點字看讀音、練寫、自造句、小測驗都在這裡。</li>
+        </ol>
+        <div class="pos-narrow">
+          <div class="bw"><div class="bw-top"><div class="bw-dots"><i></i><i></i><i></i></div><div class="bw-url">網址</div></div><div class="nb"><div class="up"></div><div class="down">🌸 共讀小窗</div></div></div>
+          <p>💡 瀏覽器視窗比較窄（寬度 1000 以下）時，共讀小窗會改成出現在<b>畫面下半部</b>，不在右側。</p>
+        </div>
+      </div>
+
+      <div class="folder-tabs">
+        <div class="ribbon small">擴充功能畫面，僅供參考，以實際畫面操作為主（左：華語介面　右：台語介面）</div>
+        <div class="big-head">實際操作畫面</div>
+        <div class="folder-tab-row" role="tablist"><button type="button" class="folder-tab active" role="tab" aria-selected="true" data-tab="settings">⚙️ 主語言設定</button><button type="button" class="folder-tab" role="tab" aria-selected="false" data-tab="chinese">📖 中文區</button><button type="button" class="folder-tab" role="tab" aria-selected="false" data-tab="romanization">🔤 臺羅⇄白話字</button><button type="button" class="folder-tab" role="tab" aria-selected="false" data-tab="polysemy">🔀 多義選擇</button><button type="button" class="folder-tab" role="tab" aria-selected="false" data-tab="practice">✍️ 練寫區</button><button type="button" class="folder-tab" role="tab" aria-selected="false" data-tab="audiocard">🔖 音檔小卡</button><button type="button" class="folder-tab" role="tab" aria-selected="false" data-tab="compose">📝 自造句</button><button type="button" class="folder-tab" role="tab" aria-selected="false" data-tab="quiz">🎮 小測驗</button></div>
+          <div class="folder-panel active" role="tabpanel" data-tab="settings">
+            <p>選好主要語言，華語、台語隨時一鍵切換。</p>
+            <img width="644" height="608" class="demo-gif" src="images/demo_settings.gif" alt="擴充功能畫面：主語言設定（左：華語介面，右：台語介面）" loading="lazy">
+            <!-- 第 234 項：華語 ↔ 台語切換示範移到「主語言設定」頁籤 -->
+            <p class="demo-gif-note" style="margin-top:12px;font-weight:700;color:var(--ink-main);">👉 試試看：點下面切換華語／台語</p>
+            <div class="demo-shell" aria-label="首屏即時語系切換體驗">
+              <div class="demo-controls">
+                <div class="seg-group" role="group" aria-label="語系切換">
+            <button type="button" id="demo-btn-zh" class="seg-btn active-zh">🇹🇼 臺灣華語</button>
+            <button type="button" id="demo-btn-tl" class="seg-btn">🌾 點我看台語</button>
+                </div>
+                <button type="button" id="demo-speak-btn" class="speak-btn">🔊 試聽華語朗讀</button>
+              </div>
+              <div class="demo-stage">
+                <div id="demo-ruby-line" class="ruby-line"></div>
+                <div id="demo-note" class="demo-note"></div>
+              </div>
+            </div>
+          </div>
+          <div class="folder-panel" role="tabpanel" data-tab="chinese">
+            <p>開影片就有共讀區：點字看讀音、聽辭典音、查字詞說明。</p>
+            <img width="644" height="608" class="demo-gif" src="images/demo_chinese.gif" alt="擴充功能畫面：中文區（左：華語介面，右：台語介面）" loading="lazy">
+          </div>
+          <div class="folder-panel" role="tabpanel" data-tab="romanization">
+            <p>看中文區時，台語拼音可以在臺羅和白話字之間切換，再按一次就換回來。（左：示範影片頁　右：台語介面）</p>
+            <img width="770" height="535" class="demo-gif" src="images/demo_romanization.gif" alt="擴充功能畫面：臺羅⇄白話字（左邊是示範影片頁，右邊是台語介面）" loading="lazy">
+          </div>
+          <div class="folder-panel" role="tabpanel" data-tab="polysemy">
+            <p>一個字有好幾種讀音、一個詞有好幾種台語說法時，自己選，選了才換。</p>
+            <img width="644" height="608" class="demo-gif" src="images/demo_polysemy.gif" alt="擴充功能畫面：多義選擇（左：華語介面選讀音，右：台語介面選說法）" loading="lazy">
+          </div>
+          <div class="folder-panel" role="tabpanel" data-tab="practice">
+            <p>選一個字就能手寫描紅，寫完有小鼓勵。</p>
+            <img width="644" height="608" class="demo-gif" src="images/demo_practice.gif" alt="擴充功能畫面：練寫區（左：華語介面，右：台語介面）" loading="lazy">
+          </div>
+          <div class="folder-panel" role="tabpanel" data-tab="audiocard">
+            <p>點任何一個字，有音檔時，都能做成音檔小卡：先試聽辭典原音，再生成小卡，上面的 QR Code 用手機一掃就能聽教育部原音。小測驗答對的詞，收工時也能一鍵做成小卡。</p>
+            <img width="644" height="608" class="demo-gif" src="images/demo_audiocard.gif" alt="擴充功能畫面：製作音檔小卡（左：華語介面，右：台語介面）" loading="lazy">
+          </div>
+          <div class="folder-panel" role="tabpanel" data-tab="compose">
+            <p>孩子功課或生活裡的一句話，打進去就獨立標音；按「回到原貼文」就回到原本的內容。</p>
+            <img width="644" height="608" class="demo-gif" src="images/demo_compose.gif" alt="擴充功能畫面：自造句（左：華語介面，右：台語介面）" loading="lazy">
+          </div>
+          <div class="folder-panel" role="tabpanel" data-tab="quiz">
+            <p>用剛剛看過的字出 3 題，邊玩邊記。</p>
+            <img width="644" height="608" class="demo-gif" src="images/demo_quiz.gif" alt="擴充功能畫面：小測驗（左：華語介面，右：台語介面）" loading="lazy">
+          </div>
+        <p class="demo-gif-note">畫面為示範用的影片頁，動畫自動播放。</p>
+      </div>
+
     </section>
 
     <!-- ==================== 第 3 幕｜高潮：10 秒小測驗 ＋ 獎勵小卡 ＋ 自造句 ==================== -->
@@ -945,35 +1094,11 @@
         <span class="eyebrow">🎮 10 秒陪孩子玩 1 題</span>
         <span class="act-step-tag">03 / 04</span>
       </div>
-      <h2>考考你跟孩子，答對馬上收一張音檔小卡</h2>
+      <h2 class="ribbon">考考你跟孩子，答對馬上收一張音檔小卡</h2>
+      <div class="big-head">10 秒小測驗</div>
 
-      <div class="quiz-box" aria-label="10 秒母語小測驗">
-        <div class="quiz-top">
-          <span style="font-size:13px;font-weight:800;color:var(--caramel-dark);">不扣分生活小盲盒</span>
-          <div class="quiz-tabs" role="tablist">
-            <button type="button" class="quiz-tab-btn active" data-q="0">第 1 題</button>
-            <button type="button" class="quiz-tab-btn" data-q="1">第 2 題</button>
-            <button type="button" class="quiz-tab-btn" data-q="2">第 3 題</button>
-          </div>
-        </div>
-        <div id="quiz-question" class="quiz-q"></div>
-        <div id="quiz-options" class="quiz-opts"></div>
-        <div id="quiz-feedback" class="quiz-fb"></div>
-
-        <!-- 音檔紀念小卡輕量預覽（答對時高亮提示） -->
-        <div id="reward-card-wrap" class="reward-card-wrap">
-          <div class="reward-mini-card">
-            <div class="reward-badge-word">
-              <span id="reward-ph" class="ph">kuah-pau</span>
-              <span id="reward-hz" class="hz">割包</span>
-            </div>
-            <div style="font-size:13.5px;color:var(--ink-sub);line-height:1.5;">
-              <b style="color:var(--ink-main);">🔖 音檔紀念小卡</b><br>
-              學完一鍵存成圖片，傳到家庭 LINE 群組，長輩手機一掃就能聽原音。
-            </div>
-          </div>
-        </div>
-      </div>
+      <img width="631" height="387" class="demo-gif" src="images/index_quiz.gif" alt="示範動畫：3 題生活小盲盒，答錯會提示再選一次，答對會換上音檔紀念小卡" loading="lazy">
+      <p class="demo-gif-note">▶ 動畫自動播放，不用點。</p>
 
       <!-- 獨立顯眼的「自造句」互動入口 -->
       <div class="compose-cta-strip">
@@ -991,21 +1116,31 @@
         <span id="cta-eyebrow" class="eyebrow">🌱 電腦版上架準備中・開放搶先預約</span>
         <span class="act-step-tag">04 / 04</span>
       </div>
-      <h2 id="cta-title">每天在電腦前散步 5 分鐘，把母語帶進家裡</h2>
+      <h2 id="cta-title" class="ribbon">每天在電腦前散步 5 分鐘，把母語帶進家裡</h2>
+      <div class="big-head">每天 5 分鐘</div>
 
       <div class="quote-pill">
         🚶 <strong>《閱讀的力量》Stephen Krashen：</strong>語言能力來自大量讀得懂、聽得懂的輸入，不是背出來的。所以學語言就像在城市裡散步：每天自然遇見、先聽懂再開口（<a href="https://www.youtube.com/watch?v=xL9Qz9xNxtY" target="_blank" rel="noopener noreferrer">影片解說</a>）。
       </div>
 
-      <details class="more-details">
-        <summary>📚 為什麼國小老師與家長都放心？（點開看 4 個細節）</summary>
+      <div class="more-details">
+        <div class="ribbon small">為什麼國小老師與家長都放心？</div>
+        <div class="big-head">老師家長都放心</div>
         <div class="details-grid">
           <div class="details-box"><b>📖 教育部辭典為準</b>破音字（說服、三分熟）與台語正字（塗豆、炕肉、割包）皆依辭典。</div>
           <div class="details-box"><b>⚖️ 華台分寸不踩雷</b>自動提醒「走水、燒水、古意」在華語與台語的不同意思。</div>
           <div class="details-box"><b>🔒 免註冊零個資</b>不登入、不錄音、不追蹤瀏覽紀錄；只有查辭典、截圖辨字、回報時才連線，而且只送出需要的內容，建議爸媽陪孩子一起用。</div>
           <div class="details-box"><b>👨‍👩‍👧 一人安裝全家受益</b>爸媽在電腦裝好，孩子共讀、長輩收手機音檔小卡。</div>
         </div>
-      </details>
+      </div>
+
+      <!-- 第 216 項：常見問題 -->
+      <div class="more-details">
+        <div class="ribbon small">覺得查詢比較慢怎麼辦？</div>
+        <div class="big-head sage">常見問題</div>
+        <ul style="margin:10px 0 0;padding-left:1.3em;line-height:1.8;font-size:14.5px;text-align:left;"><li>剛打開瀏覽器時，第一次查詢會慢一點，之後就會變快。</li><li>聽不到辭典音檔、出現「📡 辭典暫時連不上，稍後再試」時，先確認網路；在學校、公司或公共 Wi-Fi，可能是網路擋住了辭典網站，換手機熱點或家裡網路試試。</li><li>有開 VPN 的話，可以先關掉再試。</li><li>分頁開太多、電腦很忙時，關掉用不到的分頁會比較順。</li><li>還是很慢時，重新整理頁面；再不行就重新開啟瀏覽器。</li></ul>
+        <p style="margin:8px 0 0;font-size:13px;color:#6B625A;text-align:left;">大部分讀音直接查擴充元件裡的教育部詞庫，不用連網；只有聽辭典音檔、看筆順、內建詞庫查不到的詞，才會連到萌典或教育部網站。</p>
+      </div>
 
       <div class="icon-meet">
         <div class="icon-meet-title">🐾 認得我嗎？兩個樣子，出現在不同地方</div>
@@ -1022,6 +1157,7 @@
       </div>
 
       <div class="cta-box-center">
+        <p class="warn-line">⚠️ 再提醒一次：不喜歡每滑到新影片／貼文就被小窗簾停一下的人，千萬別安裝。</p>
         <div id="device-hint" class="device-hint">🔔 填寫 30 秒搶先體驗單，上架第一時間寄給你免費安裝連結</div>
         <div class="cta-stack" id="cta-stack">
           <a id="btn-chrome-install" class="cta-btn cta-chrome" href="#" target="_blank" rel="noopener noreferrer">
@@ -1052,7 +1188,7 @@
           <p style="margin:6px 0 0;font-size:11.5px;color:#8B7F75;">各平台的家長監護功能會更新，實際設定請以官方說明為準。</p>
         </div>
         <p class="cta-subnote" style="font-size:12.5px;line-height:1.6;">
-          使用本工具即表示您已了解《<a href="./privacy.html" style="color:var(--caramel-dark);font-weight:700;">臺灣母語隨看學隱私權政策</a>》說明：本工具免帳號、不蒐集個資，於本機端提供無干擾的母語隨看學輔助，搭配「專注小窗簾」減少畫面干擾；只有查辭典、按下截圖辨字、送出回報或勾選分享讀音修正時才會連線，而且只送出該功能需要的內容。
+          使用本工具即表示您已了解《<a href="./privacy.html" style="color:var(--caramel-dark);font-weight:700;">臺灣母語隨看學隱私權政策</a>》說明：本工具免帳號、不蒐集個資，於本機端提供免費電腦版 Chrome 臺灣母語隨看學｜先停一下、再邊看邊學的母語小幫手，搭配「專注小窗簾」減少畫面干擾；只有查辭典、按下截圖辨字、送出回報或勾選分享讀音修正時才會連線，而且只送出該功能需要的內容。
         </p>
       </div>
     </section>
@@ -1068,7 +1204,7 @@
 
   <!-- 底部懸浮細條 -->
   <div class="floating-cta" aria-label="快速行動列">
-    <span class="floating-cta-text">💻 免費電腦版 Chrome 無干擾母語小幫手</span>
+    <span class="floating-cta-text">💻 免費電腦版 Chrome 臺灣母語隨看學｜先停一下、再邊看邊學的母語小幫手</span>
     <a id="floating-cta-btn" class="floating-cta-btn" href="#act-4">搶先預約 ➔</a>
   </div>
 
@@ -1367,7 +1503,26 @@
     document.querySelectorAll(".quiz-tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => renderQuiz(Number(btn.dataset.q || 0)));
     });
-    renderQuiz(0);
+    if (document.getElementById("quiz-question")) renderQuiz(0);
+    // 第 222 項：實際畫面資料夾頁籤（只切換顯示哪張 GIF，不連任何網站）
+    document.querySelectorAll(".folder-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const key = tab.dataset.tab;
+        // 第 238 項：切換頁籤時畫面不跳動——記住頁籤列在畫面上的位置，換完再對回來；切換期間暫停捲動吸附
+        const rowEl = tab.closest(".folder-tab-row");
+        const topBefore = rowEl ? rowEl.getBoundingClientRect().top : 0;
+        const htmlEl = document.documentElement;
+        htmlEl.style.scrollSnapType = "none";
+        htmlEl.style.scrollBehavior = "auto";
+        const keepPlace = () => { if (rowEl) { const d = rowEl.getBoundingClientRect().top - topBefore; if (Math.abs(d) > 1) window.scrollBy(0, d); } };
+        document.querySelectorAll(".folder-tab").forEach((t) => { const on = t === tab; t.classList.toggle("active", on); t.setAttribute("aria-selected", on ? "true" : "false"); });
+        document.querySelectorAll(".folder-panel").forEach((p) => p.classList.toggle("active", p.dataset.tab === key));
+        keepPlace();
+        requestAnimationFrame(keepPlace);
+        setTimeout(keepPlace, 400); // 捲動吸附切換後不再恢復：恢復時瀏覽器會重新吸附，畫面又跳一次
+      });
+    });
+
 
     // 自造句彈跳視窗（採淨化策略：移除 <script> 等標籤並保留合法漢字與白名單標點）
     const DICT_ZH = {
