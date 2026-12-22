@@ -183,7 +183,7 @@
     <article id="zh-tw" class="card">
       <span class="badge">Chrome 擴充元件隱私權政策</span>
       <h1>《臺灣母語隨看學》隱私權政策</h1>
-      <p class="meta">最後更新日期：2026 年 12 月 20 日｜開發者：Vita Huang（CV教養生活）</p>
+      <p class="meta">最後更新日期：2026 年 12 月 22 日｜開發者：Vita Huang（CV教養生活）</p>
 
       <div class="summary-box">
         <strong>重點摘要：</strong>《臺灣母語隨看學》無需註冊或登入帳號，<strong>不蒐集、不出售、不追蹤任何個人身分資料或瀏覽紀錄</strong>。字幕標音、簡繁轉換與「專注小窗簾」都在您的電腦瀏覽器裡運作。只有在<strong>查辭典、您按下「📸 截圖辨字」、您送出回報與勾選分享的讀音修正，或您勾選「傳送錯誤紀錄」後程式出錯</strong>時，才會連線外部服務，且只傳送完成該功能所需的最少內容（詳見第三條；朗讀語音另見第三條第 5 點）。
@@ -205,7 +205,7 @@
       <p>本擴充元件只會在以下情況連線外部服務，每一種都只傳送完成該功能所需的內容：</p>
       <ul>
         <li><strong>1. 查詢公開辭典與筆順：</strong>顯示標音或您點擊字詞、聆聽發音、使用自造句查音時，會向公開辭典資源（萌典 moedict.tw、教育部《臺灣台語常用詞辭典》sutian.moe.edu.tw／twblg.dict.edu.tw）查詢該字詞的釋義與音檔（讀音以內建的教育部資料為準）；開啟「筆順動畫」時，會以內嵌框架載入教育部筆順網（stroke-order.learningweb.moe.edu.tw）。此類連線<strong>只包含查詢的字詞本身</strong>，不含任何使用者識別碼或瀏覽紀錄。</li>
-        <li><strong>2. 截圖辨字（OCR）：</strong><strong>只有在您按下「📸 截圖辨字」（工具列小視窗、快捷鍵 Alt+Shift+S 或小窗簾），或自行貼上、選取圖片時</strong>，本擴充元件會把該張圖片（截圖時為目前分頁的可見畫面；Chrome 只在您按下的這一次暫時允許擷取）先傳送到開發者的 <strong>Google Apps Script</strong>（script.google.com，只負責轉送），再由它送到第三方文字辨識服務 <strong>OCR.space</strong> 辨識文字，只把辨識出的文字傳回。轉送時不保存圖片、不寫入試算表、不記錄 IP；本擴充元件與開發者都不保存這些圖片。為了讓大家都能用，每台電腦每天最多截圖辨字 10 次（只在您的電腦本機計數，不傳送），全體每天也有總次數上限，用完會顯示提示，台灣時間隔天 0 點恢復。依 <a href="https://ocr.space/privacypolicy" target="_blank" rel="noopener noreferrer">OCR.space 隱私權政策</a>，上傳圖片會在處理後刪除，該服務會記錄 API 存取的 IP 位址約一個月。<strong>建議截圖前先確認畫面上沒有聊天內容、帳號名稱等個人資訊。</strong></li>
+        <li><strong>2. 截圖辨字（OCR）：</strong><strong>只有在您按下「📸 截圖辨字」或自行貼上、選取圖片時</strong>，本擴充元件才會把該張圖片經開發者的轉送服務（Google Apps Script）送到第三方文字辨識服務 <strong>OCR.space</strong>，只取回辨識出的文字。<strong>轉送服務不保存圖片、不記錄 IP</strong>；依 OCR.space 隱私權政策，圖片處理後即刪除，該服務會記錄存取 IP 約一個月。建議截圖前先確認畫面上沒有聊天內容、帳號名稱等個人資訊。</li>
         <li><strong>3. 回報建議表單：</strong>當您主動填寫並送出「💬 回報建議」時，會將<strong>您選擇的分類、您填寫的原詞與建議（各限 50 字）及平台名稱（例如「YouTube」）</strong>，經 Google Apps Script 傳送至開發者的回報表單。不包含網址、帳號或貼文全文；表單會攔截疑似電話號碼或 Email 的內容。</li>
         <li><strong>4. 讀音修正與詞庫共創：</strong>當您在單字卡手動選定破音字讀音<strong>並勾選「匿名分享此 2–4 字詞組」</strong>（預設不勾選），或在「字典查無此字」視窗按下修正／移除時，會傳送<strong>該字所在的 2–4 字局部短詞、您選定的讀音或修正字，以及平台名稱</strong>，用於改善詞庫。不勾選分享時，選定的讀音只套用在您自己的畫面上，不會送出。不包含網址、帳號或整句字幕。</li>
         <li><strong>5. 朗讀使用瀏覽器內建語音：</strong>華語朗讀使用瀏覽器內建的語音功能，本擴充元件會<strong>優先選用電腦本機的臺灣語音</strong>，此時文字不會離開您的電腦。若您的電腦沒有本機臺灣語音，瀏覽器可能改用其線上語音（例如 Chrome 的 Google 語音、Edge 的線上自然語音），此時<strong>要朗讀的文字會由瀏覽器送往該語音服務合成聲音</strong>，適用 Google 或 Microsoft 的隱私權政策；本擴充元件不會另外接收或保存這些內容。</li>
@@ -219,7 +219,7 @@
         <li><strong>影音與社群網站</strong>（YouTube、Facebook、Instagram、Threads、TikTok、X、小紅書、Bilibili）：僅用於在畫面本機端顯示「專注小窗簾」、先收起互動數據，並讀取畫面可見的文字或字幕，於本機轉為臺灣繁體並加上注音或臺羅標示。</li>
         <li><strong>減少 YouTube 預覽動圖：</strong>本擴充元件使用 declarativeNetRequest 規則，<strong>僅阻擋 YouTube 縮圖在滑鼠經過時自動播放的預覽動圖</strong>，以減少畫面干擾。</li>
         <li>本擴充元件<strong>絕不</strong>提供影音下載、<strong>不</strong>修改或攔截平台廣告，也<strong>不</strong>在背景側錄頁面私密內容。</li>
-        <li>辭典、筆順、OCR.space 與 Google Apps Script 網域權限，僅用於第三條所列功能。</li>
+        <li>辭典、筆順與 Google Apps Script 網域權限，僅用於第三條所列功能。</li>
       </ul>
 
       <h2>五、資料分享與 Chrome 商店規範遵循</h2>
@@ -249,7 +249,7 @@
     <article id="en-us" class="card" lang="en">
       <span class="badge">Chrome Web Store Privacy Policy</span>
       <h1>Privacy Policy — Taiwan Mother Tongue Companion (臺灣母語隨看學)</h1>
-      <p class="meta">Last Updated: December 20, 2026 | Developer: Vita Huang (CV教養生活)</p>
+      <p class="meta">Last Updated: December 22, 2026 | Developer: Vita Huang (CV教養生活)</p>
 
       <div class="summary-box">
         <strong>Summary:</strong> Taiwan Mother Tongue Companion (臺灣母語隨看學) requires no account or login. We <strong>do not collect, sell, or track any personally identifiable information or browsing history</strong>. Phonetic annotations, Traditional Chinese conversion, and the soft focus overlay run locally in your browser. The extension contacts external services <strong>only to look up dictionaries, when you press "📸 Screenshot OCR", when you submit feedback or a pronunciation correction you chose to share, or when an error occurs after you turn on "Send error reports"</strong>, and sends only the minimum content needed for that feature (see Section 3; for read-aloud voices, see item 5 of Section 3).
@@ -271,7 +271,7 @@
       <p>The extension connects to external services only in the following cases, each sending only what that feature needs:</p>
       <ul>
         <li><strong>1. Public dictionary and stroke-order lookups:</strong> While annotations are displayed, or when you click a word, play a pronunciation, or use the sentence lookup, the extension requests definitions and audio (readings come from the built-in Ministry of Education data) from public dictionary resources (Moedict at moedict.tw and the Ministry of Education's Dictionary of Frequently-Used Taiwan Taigi at sutian.moe.edu.tw / twblg.dict.edu.tw). Opening the stroke-order animation loads the Ministry of Education stroke-order site (stroke-order.learningweb.moe.edu.tw) in an embedded frame. These requests <strong>contain only the queried word or character</strong> and no user identifiers or browsing history.</li>
-        <li><strong>2. Screenshot OCR:</strong> <strong>Only when you press "📸 Screenshot OCR" (in the toolbar popup, with the shortcut Alt+Shift+S, or in the side panel), or paste or select an image yourself</strong>, the extension sends that image (for screenshots, the visible area of the current tab, which Chrome lets the extension capture only for that press) first to the developer's <strong>Google Apps Script</strong> (script.google.com, used only to forward the request), which then sends it to the third-party text recognition service <strong>OCR.space</strong> and returns only the recognized text. The forwarding script does not store the image, write it to any spreadsheet, or log IP addresses; neither the extension nor the developer stores these images. So that everyone can use it, each computer can use Screenshot OCR up to 10 times a day (counted only on your computer and never sent), and there is also an overall daily limit; when a limit is reached, a notice is shown and it resets at midnight Taiwan time. According to the <a href="https://ocr.space/privacypolicy" target="_blank" rel="noopener noreferrer">OCR.space privacy policy</a>, uploaded images are deleted after processing, and the service logs the IP address of each API access for about one month. <strong>Please make sure no chats, account names, or other personal information are visible before taking a screenshot.</strong></li>
+        <li><strong>2. Screenshot OCR:</strong> <strong>Only when you press "📸 Screenshot OCR" or paste or select an image yourself</strong>, the extension sends that image through the developer's forwarding service (Google Apps Script) to the third-party text recognition service <strong>OCR.space</strong> and receives only the recognized text. <strong>The forwarding service does not store images or log IP addresses</strong>; according to the OCR.space privacy policy, images are deleted after processing, and the service logs the IP address of each access for about one month. Please make sure no chats, account names, or other personal information are visible before taking a screenshot.</li>
         <li><strong>3. Feedback form:</strong> When you fill in and submit "💬 Feedback", the extension sends <strong>the category you chose, the word and suggestion you typed (50 characters each at most), and the platform name (for example "YouTube")</strong> through Google Apps Script to the developer's feedback sheet. No URLs, account details, or full post text are included, and the form blocks text that looks like a phone number or email address.</li>
         <li><strong>4. Pronunciation corrections and shared lexicon:</strong> When you manually choose a pronunciation for a polyphonic character on the word card <strong>and tick "share this 2–4 character phrase anonymously"</strong> (unticked by default), or press correct or remove in the "character not found" dialog, the extension sends <strong>the surrounding 2–4 character snippet, the pronunciation or correction you chose, and the platform name</strong> to improve the lexicon. If the box is left unticked, your chosen pronunciation only applies on your own screen and nothing is sent. No URLs, account details, or full subtitles are included.</li>
         <li><strong>5. Read-aloud uses the browser's built-in voices:</strong> Mandarin read-aloud uses the browser's built-in speech feature. The extension <strong>prefers a Taiwanese voice installed locally on your computer</strong>, in which case the text never leaves your device. If no local Taiwanese voice is available, the browser may use an online voice instead (such as Google voices in Chrome or online natural voices in Edge); in that case <strong>the text to be read is sent by the browser to that speech service</strong> and is governed by Google's or Microsoft's privacy policy. The extension itself does not receive or store this content.</li>
@@ -285,7 +285,7 @@
         <li><strong>Video and social media sites</strong> (YouTube, Facebook, Instagram, Threads, TikTok, X, RedNote, Bilibili): used only to render the local soft focus overlay, hide engagement counters, and read visible page text or subtitles so they can be converted to Traditional Chinese and annotated with Zhuyin or Tâi-lô locally.</li>
         <li><strong>Fewer YouTube preview animations:</strong> The extension uses declarativeNetRequest rules that <strong>only block the animated previews YouTube thumbnails play on hover</strong>, to reduce visual distraction.</li>
         <li>The extension <strong>does not</strong> download media, <strong>does not</strong> modify or block platform advertisements, and <strong>does not</strong> harvest private page content.</li>
-        <li>Dictionary, stroke-order, OCR.space, and Google Apps Script domains are used only for the features listed in Section 3.</li>
+        <li>Dictionary, stroke-order, and Google Apps Script domains are used only for the features listed in Section 3.</li>
       </ul>
 
       <h2>5. Data Sharing &amp; Chrome Web Store Compliance</h2>
