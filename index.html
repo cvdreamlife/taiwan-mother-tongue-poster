@@ -931,6 +931,8 @@
       .mini-diff-list, .details-grid { grid-template-columns: 1fr; }
       .floating-cta-text { font-size: 12.5px; }
     }
+    .think-order .mini-diff-list { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    @media (max-width: 600px) { .think-order .mini-diff-list { grid-template-columns: 1fr !important; } }
   </style>
 </head>
 <body>
@@ -965,7 +967,7 @@
       <div class="trust-row">
         <span class="trust-chip">✓ 完全免費</span>
         <span class="trust-chip">✓ 免帳號・不收個資</span>
-        <span class="trust-chip">✓ 電腦版 Chrome／Edge 專用</span>
+        <span class="trust-chip">✓ 電腦版 Chrome 專用</span>
       </div>
 
       <div class="swipe-cue">
@@ -992,10 +994,26 @@
         <div class="mini-diff-item"><b>🔊 點字聽辭典音</b>讀音以教育部辭典為準，辭典沒收音檔的字顯示「暫無音檔」，不用電腦語音頂替。破音字和截圖辨字由程式判斷，難免出錯，看到怪怪的可以按回報。</div>
       </div>
 
+      <!-- 第 263 項：滑社群前的思考順序；第 273 項補上 GIF -->
+      <div class="think-order" style="margin:18px 0 0;">
+        <div class="ribbon small">滑社群前的思考順序</div>
+        <div class="big-head">停、聽、看、再決定</div>
+        <p class="lead">小窗簾不直接給答案，陪孩子照這個順序想一想。</p>
+        <div class="mini-diff-list">
+          <div class="mini-diff-item"><b>🌫️ 停一下</b>先拉上小窗簾，影片暫停，不急著往下滑。</div>
+          <div class="mini-diff-item"><b>🎧 聽一聽</b>這段文字是哪種語言？先聽聽影片怎麼說，再選華語、台語或其他語言。</div>
+          <div class="mini-diff-item"><b>🎞️ 看一看</b>猜猜是真人拍的，還是 AI 做的？AI 做的不等於假的，真實影音也可能是假訊息，再想想：這是誰說的？找得到出處嗎？平台的標示只是一條線索。</div>
+          <div class="mini-diff-item"><b>🤔 再決定</b>想清楚了，再決定要繼續看。</div>
+        </div>
+        <img width="660" height="472" class="demo-gif" style="margin-top:12px;" src="images/think_order.gif" alt="示範動畫：小窗簾先停一下，再聽聽是哪種語言、看看影片是怎麼做的，最後決定繼續看，點字聽發音" loading="lazy" decoding="async">
+        <p class="demo-gif-note">畫面為示範用的影片頁，動畫自動播放。</p>
+      </div>
+
       <div class="warn-box">
         <b>⚠️ 不喜歡每滑到一支新影片、一則新貼文，就先被小窗簾停一下的人——千萬別安裝！</b>
         <span>小窗簾就是要讓你每一次都「先停一下、想清楚再看」，這是它的用意，不是故障。</span>
       </div>
+      <p class="safe-line" style="margin:10px 0 0;font-size:14px;color:#4F6F52;font-weight:700;text-align:left;">🔐 小窗簾不要求註冊，也不跟你要社群帳密、不讀登入資料。</p>
 
       <!-- 第 239 項：擴充功能和瀏覽器的相對位置、小圖示位置（示意圖） -->
       <div class="pos-map">
@@ -1081,7 +1099,7 @@
           </div>
           <div class="folder-panel" role="tabpanel" data-tab="quiz">
             <p>用剛剛看過的字出 3 題，邊玩邊記。</p>
-            <img width="644" height="608" class="demo-gif" src="images/demo_quiz.gif" alt="擴充功能畫面：小測驗（左：華語介面，右：台語介面）" loading="lazy">
+            <img width="644" height="608" class="demo-gif" src="images/demo_quiz.gif" alt="擴充功能畫面：小測驗 3 題答完，把答對的詞做成音檔小卡（左：華語介面，右：台語介面）" loading="lazy">
           </div>
         <p class="demo-gif-note">畫面為示範用的影片頁，動畫自動播放。</p>
       </div>
@@ -1129,7 +1147,7 @@
         <div class="details-grid">
           <div class="details-box"><b>📖 教育部辭典為準</b>破音字（說服、三分熟）與台語正字（塗豆、炕肉、割包）皆依辭典。</div>
           <div class="details-box"><b>⚖️ 華台分寸不踩雷</b>自動提醒「走水、燒水、古意」在華語與台語的不同意思。</div>
-          <div class="details-box"><b>🔒 免註冊零個資</b>不登入、不錄音、不追蹤瀏覽紀錄；只有查辭典、截圖辨字、回報時才連線，而且只送出需要的內容，建議爸媽陪孩子一起用。</div>
+          <div class="details-box"><b>🔒 免註冊零個資</b>不登入、不錄音、不追蹤瀏覽紀錄；只有查辭典、截圖辨字、回報時才連線，而且只送出需要的內容，建議爸媽陪孩子一起用。小窗簾不要求註冊，也不跟你要社群帳密、不讀登入資料。</div>
           <div class="details-box"><b>👨‍👩‍👧 一人安裝全家受益</b>爸媽在電腦裝好，孩子共讀、長輩收手機音檔小卡。</div>
         </div>
       </div>
@@ -1171,7 +1189,7 @@
           </button>
         </div>
         <p class="cta-subnote">
-          支援電腦版 Chrome／Edge（YouTube、Facebook、Instagram、Threads 皆適用）。
+          支援電腦版 Chrome（YouTube、Facebook、Instagram、Threads 皆適用）。
         </p>
         <div class="cta-subnote" style="font-size:12.5px;line-height:1.6;text-align:left;">
           <p style="margin:0 0 6px;">⚠️ 本工具不過濾影片內容，也無法判斷影片真假或是否適合孩子觀看。想限制孩子能看的影片，可以用系統內建的家長監護，並由大人陪著看：</p>
@@ -1198,7 +1216,7 @@
       音檔與正字基準：教育部《重編國語辭典修訂本》・《臺灣台語常用詞辭典》・萌典<br />
       全羅馬字貼文補漢字用的擴充元件內建的臺灣台語羅馬字反查資料，取自教育部《臺灣台語常用詞辭典》開放資料，依 CC BY-ND 3.0 TW 授權使用。<br />
       本工具為個人開發，與教育部無隸屬關係。讀音、變調與白話字換算僅供學習參考，以教育部辭典為準。<br />
-      <span style="display:inline-block;margin-top:4px;">本站與 YouTube、Instagram、Facebook、Threads、TikTok、小紅書、X、Bilibili、Google、SurveyCake 無任何關聯。Copyright © 2026 Vita Huang. All rights reserved.</span>
+      <span style="display:inline-block;margin-top:4px;">本站與 YouTube、Instagram、Facebook、Threads、Google、SurveyCake 無任何關聯。Copyright © 2026 Vita Huang. All rights reserved.</span>
     </footer>
   </main>
 
